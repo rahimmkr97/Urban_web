@@ -9,7 +9,7 @@ Site 100 % statique (HTML + JavaScript, sans serveur ni installation). Les donn�
 | Fichier | Rôle |
 |---|---|
 | `index.html` | La boutique : catégories Homme / Femme, fiches produits, panier, commande |
-| `admin.html` | L'espace admin : commandes (statuts, stock) et modèles (ajout, photos, pointures, stock) |
+| `admin.html` | L'espace admin : commandes (statuts, stock), modèles (photos, pointures, stock, « plus demandés ») et marques |
 | `config.js` | **Les réglages** : WhatsApp, Firebase, prix de livraison. C'est le seul fichier à modifier |
 | `shop-data.js` | Les 8 modèles de départ et la connexion à Firebase |
 
@@ -29,7 +29,7 @@ L'admin est sur `/admin.html` (il n'est pas lié depuis la boutique).
 3. **Authentication** → Méthode de connexion → activer **E-mail/Mot de passe**, puis **Utilisateurs → Ajouter un utilisateur** (le compte admin).
 4. **Paramètres du projet → Vos applications → Web** : copiez `projectId` et `apiKey` dans `config.js`.
 5. **Firestore → Règles** : collez les règles écrites en bas de `config.js`, en remplaçant l'e-mail par celui du compte admin. Publiez.
-6. Ouvrez `admin.html`, connectez-vous, puis cliquez **Importer les 8 modèles** (ou ajoutez vos modèles).
+6. Ouvrez `admin.html`, connectez-vous, puis cliquez **Importer les 8 modèles** (ou ajoutez vos modèles). Dans l'onglet **Marques**, cliquez **Créer à partir des modèles** puis ajoutez une photo à chaque marque.
 
 La clé `apiKey` de Firebase n'est pas un secret : elle peut être publique sur GitHub. La sécurité vient des **règles Firestore** (seul l'admin peut modifier les modèles et voir les commandes).
 
@@ -43,5 +43,6 @@ Sans Firebase, la boutique affiche les 8 modèles de départ, les commandes part
 ## Collections Firestore
 
 - `products` — un document par modèle (nom, marque, catégorie, prix, pointures + stock, miniature)
+- `brands` — les marques de « Nos marques » (nom, photo, couleur, ordre)
 - `productPhotos` — les photos de chaque modèle (même identifiant que le modèle)
 - `orders` — les commandes de la boutique (statut : nouvelle, confirmee, expediee, livree, retour, annulee)

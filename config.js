@@ -22,6 +22,7 @@ service cloud.firestore {
     function isAdmin() { return request.auth != null && request.auth.token.email == 'admin@urbandrip.dz'; }
     match /products/{id}      { allow read: if true; allow write: if isAdmin(); }
     match /productPhotos/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /brands/{id}        { allow read: if true; allow write: if isAdmin(); }
     match /orders/{id}        { allow create: if true; allow read, update, delete: if isAdmin(); }
   }
 }
