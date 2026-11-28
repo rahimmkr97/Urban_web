@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Urban Drip — Sneakers</title>
 <meta name="description" content="Urban Drip — sneakers & streetwear. Livraison 58 wilayas, paiement à la livraison, essai avant paiement.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Urban Drip">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -131,7 +132,17 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .gt{display:flex;gap:18px;margin-bottom:6px}.gt button{background:none;border:0;padding:4px 0;cursor:pointer;font-size:14px;color:var(--mute);border-bottom:1px solid transparent;min-height:36px}
 .gt button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .mnav{display:none;padding:10px max(4vw,16px) 16px;gap:14px;flex-direction:column;border-top:1px solid var(--line)}.mnav.on{display:flex}.mnav a{text-decoration:none;font-size:18px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* opening screen */
+#splash{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+#splash.out{transform:translateY(-100%)}
+.sp{display:grid;justify-items:center;gap:14px}
+.sp-shoe{width:min(52vw,250px);height:auto;animation:sp-run .9s cubic-bezier(.2,.85,.25,1) both}
+.sp-txt{width:min(66vw,320px);height:auto;animation:sp-up .6s .6s cubic-bezier(.2,.8,.2,1) both}
+.sp-bar{width:min(40vw,160px);height:2px;background:#eee;overflow:hidden;animation:sp-up .4s .9s both}.sp-bar i{display:block;height:100%;background:#111;animation:sp-load 1.1s .9s ease-in-out both}
+@keyframes sp-run{from{transform:translateX(-70vw) skewX(-12deg);filter:blur(8px);opacity:0}65%{filter:blur(0);transform:translateX(12px) skewX(4deg);opacity:1}to{transform:none}}
+@keyframes sp-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sp-load{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.sp *{animation:none!important}}
 </style>
 <script>
 /* Fallback when a photo can't load: a drawn sneaker in the model's colours. */
@@ -140,6 +151,16 @@ function fb(i){var d=document.createElement('div');d.className='ph';d.innerHTML=
 </script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp"><img class="sp-shoe" src="logo-shoe.png" alt=""><img class="sp-txt" src="logo-text.png" alt="Urban Drip"><div class="sp-bar"><i></i></div></div></div>
+<script>
+{/* Opening screen: plays once per visit, then slides up. */
+const s=document.getElementById('splash');let seen=false;try{seen=sessionStorage.getItem('ud-splash')}catch(e){}
+if(seen){s.remove()}else{
+  document.documentElement.style.overflow='hidden';const t0=Date.now();let gone=false;
+  const hide=()=>{if(gone)return;gone=true;try{sessionStorage.setItem('ud-splash','1')}catch(e){}s.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),800)};
+  window.addEventListener('load',()=>setTimeout(hide,Math.max(0,2100-(Date.now()-t0))));setTimeout(hide,4500);s.onclick=hide;
+}}
+</script>
 <div class="bar">Livraison 58 wilayas · Paiement à la livraison · Essayez avant de payer</div>
 <header>
   <div class="hd">
