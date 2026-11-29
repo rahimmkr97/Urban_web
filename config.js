@@ -6,7 +6,7 @@ window.UD_CONFIG = {
   // Firebase (Firestore + Authentication). Paste the values from
   // Firebase console → Project settings → Your apps → Web app config.
   // Leave empty: the shop shows the built-in models and orders go to WhatsApp only.
-  firebase: { projectId: '', apiKey: '' },
+  firebase: { projectId: 'urban-web-d6e00', apiKey: 'AIzaSyDxPuM1-tOUbp3bPP8yarXO6_2LRRKrfGk' },
 
   // Delivery prices in DA — REPLACE with your E-com Delivery tariffs.
   // A = Tipaza, Alger, Blida, Boumerdès · B = Nord · C = Hauts plateaux · D = Sud
@@ -19,7 +19,7 @@ window.UD_CONFIG = {
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function isAdmin() { return request.auth != null && request.auth.token.email == 'admin@urbandrip.dz'; }
+    function isAdmin() { return request.auth != null && request.auth.token.email == 'mkrhichem@gmail.com'; }
     match /products/{id}      { allow read: if true; allow write: if isAdmin(); }
     match /productPhotos/{id} { allow read: if true; allow write: if isAdmin(); }
     match /brands/{id}        { allow read: if true; allow write: if isAdmin(); }
