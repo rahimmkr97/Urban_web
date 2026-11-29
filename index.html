@@ -102,10 +102,21 @@ select.sort{border:1px solid var(--line);background:var(--bg);min-height:38px;pa
 .card .p{font-size:12px;font-weight:300;white-space:nowrap}.card .s{font-size:11px;font-weight:300;color:var(--mute);margin-top:2px}
 .ph{display:grid;place-items:center;background:var(--soft)}.ph svg{width:78%;height:auto}
 .empty{padding:40px 0;color:var(--mute)}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.trust div{padding:26px max(2vw,14px);border-right:1px solid var(--line)}.trust div:last-child{border:0}
-.trust b{display:block;font-size:14px;margin-bottom:4px}.trust span{color:var(--mute);font-size:13px}
-@media(max-width:800px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(2){border-right:0}.trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* promises band: dark, one icon per promise */
+.trust{background:#0f0f0f;color:#fff;padding:clamp(34px,5vw,64px) max(4vw,16px);position:relative;overflow:hidden;isolation:isolate}
+.trust::before{content:"";position:absolute;right:-60px;bottom:-70px;width:min(420px,45vw);aspect-ratio:1.27;background:url(logo-white.svg) center/contain no-repeat;opacity:.05;z-index:-1}
+.trust-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.tr-c{position:relative;padding:26px 22px 24px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));transition:transform .3s,border-color .3s,background .3s}
+.tr-c:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.35);background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.02))}
+.tr-i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;margin-bottom:22px;position:relative}
+.tr-i svg{width:30px;height:30px}
+.tr-k{font:800 clamp(28px,2.6vw,36px)/1 Inter,sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.tr-k::after{content:"";display:block;width:26px;height:3px;background:var(--red);margin-top:12px;border-radius:2px}
+.tr-c b{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.tr-c span{display:block;color:rgba(255,255,255,.62);font-size:13.5px;line-height:1.55}
+@media(max-width:900px){.trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tr-c{padding:20px 16px}.tr-i{width:46px;height:46px;margin-bottom:16px}.tr-i svg{width:25px;height:25px}.tr-c span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tr-c{transition:none}}
 .store{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
 .store h2{font-size:clamp(40px,8vw,104px);margin:0}
 .store dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}.store dt{color:var(--mute)}.store dd{margin:0}
@@ -269,11 +280,13 @@ if(seen){s.remove()}else{
   <div class="grid" id="grid"></div>
 </section>
 
-<section class="trust">
-  <div><b>Livraison 58 wilayas</b><span>À domicile ou au bureau (stop desk), 24 à 72 h.</span></div>
-  <div><b>Paiement à la livraison</b><span>Vous payez en cash à la réception.</span></div>
-  <div><b>Essai avant paiement</b><span>Ouvrez le colis et essayez avant de payer.</span></div>
-  <div><b>Service d'échange</b><span>Pas la bonne pointure ? On échange.</span></div>
+<section class="trust" aria-label="Nos engagements">
+  <div class="trust-in">
+    <div class="tr-c"><div class="tr-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><div class="tr-k">58</div><b>Wilayas livrées</b><span>À domicile ou au bureau (stop desk), en 24 à 72 h.</span></div>
+    <div class="tr-c"><div class="tr-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></div><div class="tr-k">0 DA</div><b>Paiement à la livraison</b><span>Rien à payer en ligne : vous payez en cash à la réception.</span></div>
+    <div class="tr-c"><div class="tr-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M8 13.5l2.5 2.5L16 10.5"/></svg></div><div class="tr-k">Essai</div><b>Avant de payer</b><span>Ouvrez le colis et essayez vos sneakers devant le livreur.</span></div>
+    <div class="tr-c"><div class="tr-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3"/><path d="M20 15H7l3 3"/></svg></div><div class="tr-k">Échange</div><b>De pointure</b><span>Pas la bonne taille ? On vous l'échange, simplement.</span></div>
+  </div>
 </section>
 
 <section class="band store" id="magasin">
