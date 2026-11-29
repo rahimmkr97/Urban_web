@@ -93,6 +93,16 @@ main{padding:clamp(18px,3vw,36px) max(3vw,16px);max-width:1240px;margin:0 auto}
 .sp .t b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(16px,2.2vw,26px);line-height:.95;text-transform:none}
 .sp .t img{width:34%;max-width:120px}.sp .t span{font-size:11px;max-width:40ch;opacity:.95}.sp .t i{font-style:normal;background:#fff;color:#111;font-size:10px;font-weight:700;padding:5px 10px;text-transform:uppercase}
 .sp .no{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+.sp.left::after{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 38%,transparent 62%)}
+.sp.left .t{top:0;bottom:0;right:auto;width:46%;align-content:center;gap:5px}.sp.left .t b{font-family:Inter,sans-serif;font-stretch:normal;font-weight:500;font-size:clamp(14px,2vw,24px)}
+.sp .t small{font-size:8px;letter-spacing:.3em;text-transform:uppercase}.sp .t small.br{font-size:10px;margin-bottom:6px}
+.sp .spot{position:absolute;z-index:2;width:0;height:0;color:#fff}.sp .spot i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border:1.5px solid #fff;border-radius:50%}
+.sp .spot u{position:absolute;left:0;top:0;width:22px;height:1px;background:#fff;transform-origin:0 0}.sp .spot em{position:absolute;font:normal 9px/1.2 Inter,sans-serif;white-space:nowrap;padding-bottom:3px;border-bottom:1px solid #fff}
+.sp .spot.r u{transform:rotate(-35deg)}.sp .spot.r em{left:18px;bottom:12px}.sp .spot.l u{transform:rotate(145deg)}.sp .spot.l em{right:18px;top:12px;transform:translateY(-100%)}
+.sp.placing{cursor:crosshair;outline:3px solid #f5c400;outline-offset:2px}.sp.placing .spot.cur i{background:#f5c400}
+.spr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) 110px auto auto;gap:6px;align-items:center;margin-bottom:6px}.spr input,.spr select{min-height:40px;padding:6px 8px;font-size:14px}
+@media(max-width:600px){.spr{grid-template-columns:1fr 1fr}}
+.stk{position:sticky;top:76px;align-self:start;z-index:1}@media(max-width:820px){.stk{position:static}}
 .prevs{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:12px;align-items:end}
 .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.ph2{grid-template-columns:1fr}}
 .empty{padding:50px 20px;text-align:center;display:grid;gap:14px;justify-items:center;background:var(--soft)}
@@ -169,7 +179,7 @@ api.delOrder=async id=>{if(DEMO){mem.o=mem.o.filter(x=>x.id!==id);return}await U
 
 /* ---------- login ---------- */
 function login(){
-  $('#root').innerHTML=`<div class="login"><form class="f" id="lf" novalidate><img class="lg" src="logo.png" alt="Urban Drip"><p class="hint" style="margin-bottom:10px;text-align:center">Espace administrateur</p>
+  $('#root').innerHTML=`<div class="login"><form class="f" id="lf" novalidate><img class="lg" src="logo.svg" alt="Urban Drip"><p class="hint" style="margin-bottom:10px;text-align:center">Espace administrateur</p>
   ${DEMO?`<p class="note">Firebase n'est pas encore configuré dans <b>config.js</b>. Vous pouvez essayer l'admin en mode démo : les changements ne sont pas enregistrés.</p><button class="btn">Entrer en mode démo</button>`
   :`<label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input name="pw" type="password" autocomplete="current-password" required></label><p class="msg" id="lm"></p><button class="btn" id="lb">Se connecter</button>`}</form></div>`;
   $('#lf').onsubmit=async e=>{e.preventDefault();if(DEMO){S={email:'démo'};return app()}
@@ -182,7 +192,7 @@ function login(){
 let L=[],q='',O=[],of='all',oq='',tab='orders',timer=null;
 async function app(){
   $('#root').innerHTML=`${DEMO?'<div class="demo">Mode démo : exemples de commandes, rien n\'est enregistré. Ajoutez Firebase dans config.js pour gérer la vraie boutique.</div>':''}
-  <div class="top"><img class="lg" src="logo.png" alt="Urban Drip"><span class="who">Admin · ${esc(S.email)}</span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Voir la boutique</a><button class="btn ghost sm" id="out">Déconnexion</button></div>
+  <div class="top"><img class="lg" src="logo.svg" alt="Urban Drip"><span class="who">Admin · ${esc(S.email)}</span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Voir la boutique</a><button class="btn ghost sm" id="out">Déconnexion</button></div>
   <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="orders">Commandes <span class="n" id="newN" hidden></span></button><button class="tab" role="tab" data-t="products">Modèles</button><button class="tab" role="tab" data-t="brands">Marques</button><button class="tab" role="tab" data-t="slides">Bannières</button><button class="tab" role="tab" data-t="delivery">Livraison</button></div>
   <main id="main"></main>`;
   $('#out').onclick=()=>{clearInterval(timer);S=null;keep();login()};
@@ -448,27 +458,31 @@ async function saveBrand(e){
 
 /* ---------- banners (hero slider) ---------- */
 let SL=[],SE=null;
-mem.s=[{id:'s1',d:'https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg',m:'',title:'',text:"Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.",btn:'Voir la collection',link:'#tous',order:1,active:true}];
+mem.s=[{...UD.BANNER,spots:UD.BANNER.spots.map(p=>({...p}))}];
 api.slides=async()=>(DEMO?mem.s.map(s=>({...s})):await UD.list('slides',await tok())).sort((a,b)=>(a.order||99)-(b.order||99));
 api.saveSlide=async s=>{const {id,...d}=s;if(DEMO){const i=mem.s.findIndex(x=>x.id===id);i<0?mem.s.push({...s}):mem.s[i]={...s};return}await UD.put('slides',id,d,await tok())};
 api.delSlide=async id=>{if(DEMO){mem.s=mem.s.filter(x=>x.id!==id);return}await UD.del('slides',id,await tok())};
 const linkOpts=()=>[['','Aucun lien'],['#tous','Tout le catalogue'],['#homme','Homme'],['#femme','Femme'],...BR.map(b=>['#marque-'+UD.slug(b.name),'Marque : '+b.name]),...L.map(p=>['#produit-'+p.id,'Modèle : '+p.n])];
 const linkName=l=>(linkOpts().find(o=>o[0]===l)||[l,l||'Aucun lien'])[1];
-function slidePrev(s,mob){const img=mob?(s.m||s.d):s.d,bare=!s.title&&!s.text&&!s.btn;
-  return `<div class="sp ${mob?'mob':''} ${bare?'bare':''}">${img?`<img class="bg" src="${esc(img)}" alt="">`:'<span class="no">Pas de photo</span>'}${bare?'':`<div class="t">${s.title?`<b>${esc(s.title)}</b>`:'<img src="logo-white.png" alt="">'}${s.text?`<span>${esc(s.text)}</span>`:''}${s.btn&&s.link?`<i>${esc(s.btn)}</i>`:''}</div>`}</div>`}
+function slidePrev(s,mob){const img=mob?(s.m||s.d):s.d,bare=!s.title&&!s.text&&!s.btn&&!s.eyebrow&&!s.brand,left=s.layout==='gauche'&&!mob;
+  const sp=mob?'':(s.spots||[]).map((p,i)=>p&&(p.label||SE?.placing===i)?`<span class="spot ${p.side==='l'?'l':'r'} ${SE&&SE.placing===i?'cur':''}" data-x="${+p.x||0}" data-y="${+p.y||0}"><i></i><u></u><em>${esc(p.label||'…')}</em></span>`:'').join('');
+  return `<div class="sp ${mob?'mob':''} ${bare?'bare':''} ${left?'left':''}">${img?`<img class="bg" src="${esc(img)}" alt="">`:'<span class="no">Pas de photo</span>'}${sp}${bare?'':`<div class="t">${s.brand?'<small class="br">URBAN DRIP</small>':''}${s.eyebrow?`<small>${esc(s.eyebrow)} —</small>`:''}${s.title?`<b>${esc(s.title)}</b>`:s.layout==='gauche'?'':'<img src="logo-white.svg" alt="">'}${s.text?`<span>${esc(s.text)}</span>`:''}${s.btn&&s.link?`<i>${esc(s.btn)}${s.layout==='gauche'?' →':''}</i>`:''}</div>`}</div>`}
+function placePrev(root){root.querySelectorAll('.sp').forEach(box=>{const im=box.querySelector('img.bg');if(!im)return;const go=()=>box.querySelectorAll('.spot').forEach(p=>{const [x,y]=UD.toBox(box.clientWidth,box.clientHeight,im.naturalWidth,im.naturalHeight,+p.dataset.x,+p.dataset.y);p.style.left=x+'px';p.style.top=y+'px'});im.complete?go():im.addEventListener('load',go)})}
 async function slidesView(){
   $('#main').innerHTML=`<div class="tb"><h2>Bannières</h2><button class="btn" id="ns">+ Ajouter une bannière</button></div><p class="hint" style="margin:-6px 0 18px">Les grandes photos en haut de la boutique. Elles défilent toutes les 6 secondes, dans cet ordre. Conseillé : 3 à 5 bannières.</p><div class="sgr" id="sl"><p class="hint">Chargement…</p></div>`;
   $('#ns').onclick=()=>slideEd(null);$('#sl').onclick=onSlide;
   try{[SL,L,BR]=await Promise.all([api.slides(),api.list(),api.brands().catch(()=>[])]);slist()}catch(e){$('#sl').innerHTML=`<p class="msg">Impossible de charger les bannières : ${esc(e.message)}</p>`}
 }
 function slist(){
-  if(!SL.length){$('#sl').innerHTML=`<div class="empty"><b>Aucune bannière</b><p class="hint">La boutique affiche la photo par défaut avec le logo. Ajoutez vos propres photos pour les faire défiler.</p><button class="btn" data-a="snew">+ Ajouter une bannière</button></div>`;return}
-  $('#sl').innerHTML=SL.map((s,i)=>`<div class="sr" data-id="${esc(s.id)}">${slidePrev(s)}<div><b>${esc(s.title||'Bannière '+(i+1))}</b><p class="hint">Position ${i+1} · ${esc(linkName(s.link))}${s.m?' · photo téléphone ✓':''}</p><span class="pill ${s.active!==false?'on':'off'}" style="display:inline-block;margin-top:6px">${s.active!==false?'En ligne':'Masquée'}</span></div>
+  if(!SL.length){$('#sl').innerHTML=`<div class="empty"><b>Aucune bannière</b><p class="hint">La boutique affiche la photo par défaut avec le logo. Ajoutez vos propres photos pour les faire défiler.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" data-a="snew">+ Ajouter une bannière</button><button class="btn ghost" data-a="sdef">Ajouter « Trending Sneakers »</button></div></div>`;return}
+  $('#sl').innerHTML=(SL.some(s=>s.d===UD.BANNER.d)?'':'<p class="hint" style="margin:0 0 4px"><button class="btn ghost sm" data-a="sdef">+ Ajouter la bannière « Trending Sneakers »</button></p>')+SL.map((s,i)=>`<div class="sr" data-id="${esc(s.id)}">${slidePrev(s)}<div><b>${esc(s.title||'Bannière '+(i+1))}</b><p class="hint">Position ${i+1} · ${esc(linkName(s.link))}${s.m?' · photo téléphone ✓':''}</p><span class="pill ${s.active!==false?'on':'off'}" style="display:inline-block;margin-top:6px">${s.active!==false?'En ligne':'Masquée'}</span></div>
     <div class="acts"><button class="btn ghost sm" data-a="sup" aria-label="Monter" ${i?'':'disabled'}>▲</button><button class="btn ghost sm" data-a="sdown" aria-label="Descendre" ${i<SL.length-1?'':'disabled'}>▼</button><button class="btn ghost sm" data-a="sed">Modifier</button><button class="btn ghost sm" data-a="svis">${s.active!==false?'Masquer':'Afficher'}</button><button class="btn ghost sm" data-a="sdel">Supprimer</button></div></div>`).join('');
+  placePrev($('#sl'));
 }
 async function onSlide(e){
   const x=e.target.closest('[data-a]');if(!x)return;const a=x.dataset.a,id=x.closest('.sr')?.dataset.id,i=SL.findIndex(s=>s.id===id),s=SL[i];
   if(a==='snew')return slideEd(null);
+  if(a==='sdef'){x.disabled=true;try{const {id,...b}=UD.BANNER;await api.saveSlide({...b,id:'trending',spots:b.spots.map(p=>({...p})),order:-1});toast('Bannière « Trending Sneakers » ajoutée en premier');slidesView()}catch(err){toast('Erreur : '+err.message);x.disabled=false}return}
   if(a==='sed')return slideEd(s);
   if(a==='sup'||a==='sdown'){const j=i+(a==='sup'?-1:1);[SL[i],SL[j]]=[SL[j],SL[i]];x.disabled=true;try{for(const [k,sl] of SL.entries())if(sl.order!==k+1){sl.order=k+1;await api.saveSlide(sl)}slist()}catch(err){toast('Erreur : '+err.message)}}
   if(a==='svis'){x.disabled=true;try{s.active=s.active===false;await api.saveSlide(s);slist();toast(s.active?'Bannière remise en ligne':'Bannière masquée')}catch(err){toast('Erreur : '+err.message)}}
@@ -476,26 +490,43 @@ async function onSlide(e){
 }
 async function shrinkTo(file,max){const u=URL.createObjectURL(file);try{return draw(await loadImg(u),max,.74)}finally{URL.revokeObjectURL(u)}}
 function slideEd(s){
-  SE={id:s?s.id:'s'+Date.now().toString(36),orig:s,d:s?.d||'',m:s?.m||'',dirty:false};
+  SE={id:s?s.id:'s'+Date.now().toString(36),orig:s,d:s?.d||'',m:s?.m||'',spots:(s?.spots||[]).map(p=>({...p})),placing:-1,dirty:false};
   $('#ed').innerHTML=`<div class="ph"><h3>${s?'Modifier la bannière':'Nouvelle bannière'}</h3><button class="btn ghost sm" data-c>Fermer</button></div>
   <form class="ed" id="sf" novalidate style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
-    <div><p class="sec">Aperçu — ordinateur et téléphone</p><div class="prevs" id="sprev"></div></div>
+    <div class="stk"><p class="sec">Aperçu — ordinateur et téléphone</p><div class="prevs" id="sprev"></div></div>
     <div class="f">
       <div class="ph2">
         <div><p class="sec">Photo ordinateur <span class="req">*</span></p><label class="drop"><b>${s?.d?'Remplacer':'Choisir'}</b><span class="hint">Format large, ex. 1920 × 900</span><input type="file" id="sfd" accept="image/*" hidden></label></div>
         <div><p class="sec">Photo téléphone</p><label class="drop"><b>${s?.m?'Remplacer':'Choisir'}</b><span class="hint">Optionnel · format haut, ex. 1080 × 1350</span><input type="file" id="sfm" accept="image/*" hidden></label>${s?.m?'<button type="button" class="btn ghost sm" id="sfmx" style="margin-top:6px">Retirer la photo téléphone</button>':''}</div>
       </div>
-      <label>Titre<input name="title" value="${esc(s?.title)}" placeholder="Vide = le logo Urban Drip s'affiche"></label>
+      <div class="two"><label>Mise en page<select name="layout"><option value="bas" ${s?.layout!=='gauche'?'selected':''}>Texte en bas</option><option value="gauche" ${s?.layout==='gauche'?'selected':''}>Texte à gauche (style magazine)</option></select></label>
+      <label>Petit texte au-dessus du titre<input name="eyebrow" value="${esc(s?.eyebrow)}" placeholder="ex. Sneaker shop"></label></div>
+      <label class="sw"><input type="checkbox" name="brand" ${s?.brand?'checked':''}> Afficher « URBAN DRIP » en haut du texte</label>
+      <label>Titre<input name="title" value="${esc(s?.title)}" placeholder="Vide = le logo Urban Drip s'affiche (texte en bas)"></label>
       <label>Texte<textarea name="text" rows="2" placeholder="ex. Nouvelle collection Salomon, livraison 58 wilayas">${esc(s?.text)}</textarea></label>
       <div class="two"><label>Texte du bouton<input name="btn" value="${esc(s?.btn)}" placeholder="ex. Découvrir"></label>
       <label>Le bouton mène vers<select name="link">${linkOpts().map(([v,t])=>`<option value="${esc(v)}" ${(s?.link||'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
       <p class="hint" style="margin-top:-6px">Titre, texte et bouton vides = la photo seule (pratique pour une affiche déjà prête). Avec un lien, toute la photo est cliquable.</p>
+      <div><p class="sec">Étiquettes produits sur la photo</p><div id="spl"></div>
+        <button type="button" class="btn ghost sm" id="addsp">+ Ajouter une étiquette</button>
+        <p class="hint" id="sph">Écrivez le nom du modèle, puis cliquez « Placer » et cliquez sur la chaussure dans l'aperçu ordinateur. Les étiquettes s'affichent sur ordinateur (pas sur téléphone).</p></div>
       <label class="sw"><input type="checkbox" name="active" ${s?.active===false?'':'checked'}> En ligne sur la boutique</label>
     </div>
     <div class="bot"><p class="msg" id="sm"></p><button type="button" class="btn ghost" data-c>Annuler</button><button class="btn" id="ssv">Enregistrer</button></div>
   </form>`;
   const f=$('#sf'),val=()=>({...Object.fromEntries(new FormData(f)),d:SE.d,m:SE.m});
-  const prev=()=>{const v=val();$('#sprev').innerHTML=slidePrev(v)+slidePrev(v,true)};prev();
+  const prev=()=>{const v={...val(),spots:SE.spots};$('#sprev').innerHTML=slidePrev(v)+slidePrev(v,true);placePrev($('#sprev'));const dp=$('#sprev .sp:not(.mob)');if(dp)dp.classList.toggle('placing',SE.placing>=0)};
+  const LO=linkOpts();
+  const splist=()=>{$('#spl').innerHTML=SE.spots.map((p,i)=>`<div class="spr" data-i="${i}"><input data-k="label" value="${esc(p.label)}" placeholder="Nom du modèle" aria-label="Texte de l'étiquette"><select data-k="link" aria-label="Lien">${LO.map(([v,t])=>`<option value="${esc(v)}" ${(p.link||'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select><select data-k="side" aria-label="Côté du texte"><option value="r" ${p.side!=='l'?'selected':''}>Texte à droite</option><option value="l" ${p.side==='l'?'selected':''}>Texte à gauche</option></select><button type="button" class="btn ${SE.placing===i?'':'ghost'} sm" data-place="${i}">${SE.placing===i?'Cliquez sur la photo…':'📍 Placer'}</button><button type="button" class="btn ghost sm" data-rmsp="${i}" aria-label="Retirer l'étiquette">✕</button></div>`).join('');$('#addsp').hidden=SE.spots.length>=4};
+  splist();prev();
+  $('#spl').oninput=$('#spl').onchange=e=>{const t=e.target.closest('[data-k]');if(!t)return;if(e.type==='change'&&t.tagName==='INPUT')return;SE.spots[+t.closest('.spr').dataset.i][t.dataset.k]=t.value;SE.dirty=true;prev();e.stopPropagation()};
+  $('#spl').onclick=e=>{const pl=e.target.closest('[data-place]'),rm=e.target.closest('[data-rmsp]');
+    if(pl){const i=+pl.dataset.place;SE.placing=SE.placing===i?-1:i;splist();prev();if(SE.placing>=0)$('#sprev').scrollIntoView({behavior:'smooth',block:'center'})}
+    if(rm){SE.spots.splice(+rm.dataset.rmsp,1);SE.placing=-1;SE.dirty=true;splist();prev()}};
+  $('#addsp').onclick=()=>{SE.spots.push({x:.5,y:.75,label:'',link:'',side:'r'});SE.placing=SE.spots.length-1;SE.dirty=true;splist();prev();$('#spl .spr:last-child input').focus()};
+  $('#sprev').onpointerdown=e=>{if(SE.placing<0)return;e.preventDefault();const box=e.target.closest('.sp:not(.mob)'),im=box&&box.querySelector('img.bg');if(!im||!im.naturalWidth)return;
+    const r=box.getBoundingClientRect(),[x,y]=UD.toImg(box.clientWidth,box.clientHeight,im.naturalWidth,im.naturalHeight,e.clientX-r.left,e.clientY-r.top);
+    Object.assign(SE.spots[SE.placing],{x:Math.min(1,Math.max(0,+x.toFixed(4))),y:Math.min(1,Math.max(0,+y.toFixed(4)))});SE.placing=-1;SE.dirty=true;splist();prev()};
   f.oninput=()=>{SE.dirty=true;prev()};
   const pick=(inp,key,max)=>inp.onchange=async e=>{const fl=e.target.files[0];if(!fl)return;toast('Préparation de la photo…');try{SE[key]=await shrinkTo(fl,max);SE.dirty=true;prev()}catch(err){toast('Photo illisible')}};
   pick($('#sfd'),'d',1920);pick($('#sfm'),'m',1080);
@@ -505,7 +536,7 @@ function slideEd(s){
     if(!SE.d){m.textContent='Il manque la photo ordinateur.';return}
     if(SE.d.length+SE.m.length>980000){m.textContent='Photos trop lourdes : choisissez une image plus petite.';return}
     const sv=$('#ssv');sv.disabled=true;sv.textContent='Enregistrement…';
-    try{await api.saveSlide({id:SE.id,d:SE.d,m:SE.m,title:v.title.trim(),text:v.text.trim(),btn:v.btn.trim(),link:v.link,active:!!v.active,order:SE.orig?.order||SL.length+1});
+    try{await api.saveSlide({id:SE.id,d:SE.d,m:SE.m,layout:v.layout,brand:!!v.brand,eyebrow:v.eyebrow.trim(),spots:SE.spots.filter(p=>p.label.trim()).map(p=>({x:+p.x,y:+p.y,label:p.label.trim(),link:p.link||'',side:p.side==='l'?'l':'r'})),title:v.title.trim(),text:v.text.trim(),btn:v.btn.trim(),link:v.link,active:!!v.active,order:SE.orig?.order||SL.length+1});
       const wasNew=!SE.orig;SE.dirty=false;closeS();toast(wasNew?'Bannière ajoutée':'Bannière mise à jour');slidesView()}
     catch(err){m.textContent='Erreur : '+err.message;sv.disabled=false;sv.textContent='Enregistrer'}};
   $('#ed').classList.add('on');document.body.style.overflow='hidden';

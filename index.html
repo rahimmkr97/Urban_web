@@ -48,7 +48,28 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .hb::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}.hb.done::before{transform:none}
 .hb.on::before{animation:hbar 6s linear forwards}.hero.paused .hb.on::before{animation-play-state:paused}
 @keyframes hbar{to{transform:none}}
-@media(max-width:700px){.hc{left:16px;right:16px;bottom:14px;justify-content:center}.ha{display:none}.hero .t{bottom:44px}}
+/* magazine layout: text on the left, centred */
+.hs.left::after{background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 38%,transparent 62%)}
+.hs.left .t{top:0;bottom:0;right:auto;width:min(560px,46%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:30px}
+.hbrand{font:500 clamp(16px,1.7vw,24px)/1 Inter,sans-serif;letter-spacing:.34em;margin:0 0 clamp(26px,6vh,64px);white-space:nowrap}
+.heb{display:flex;align-items:center;gap:16px;font:500 12px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 0 20px}.heb::after{content:"";width:clamp(60px,8vw,120px);height:1px;background:currentColor;opacity:.75}
+.hs.left .ht{font-family:Inter,sans-serif;font-stretch:normal;font-weight:500;letter-spacing:-.015em;font-size:clamp(40px,5.2vw,80px);line-height:1.03;max-width:9ch}
+.hs.left p{font-size:clamp(15px,1.35vw,19px);margin:16px 0 30px}
+.hs.left .btn{text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;gap:16px;min-height:50px;padding:0 24px}.hs.left .btn svg{width:18px;height:18px}
+.spot{position:absolute;z-index:2;width:0;height:0;color:#fff;text-decoration:none}
+.spot i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,.18);background:rgba(255,255,255,.15)}
+.spot b{position:absolute;left:0;top:0;width:38px;height:1px;background:#fff;transform-origin:0 0}
+.spot span{position:absolute;font:400 14px/1.3 Inter,sans-serif;white-space:nowrap;padding:0 2px 7px;border-bottom:1px solid rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.spot.r b{transform:rotate(-35deg)}.spot.r span{left:31px;bottom:21px;min-width:130px}
+.spot.l b{transform:rotate(145deg)}.spot.l span{right:31px;top:21px;transform:translateY(-100%);min-width:130px;text-align:left}
+a.spot:hover span{border-color:#fff}a.spot:hover i{background:#fff}
+@media(max-width:700px){.hc{left:16px;right:16px;bottom:14px;justify-content:center}.ha{display:none}.hero .t{bottom:44px}
+  .hs.left::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62))}.hs.left .t{top:auto;bottom:44px;width:auto;right:16px;padding:0}.hbrand{margin-bottom:16px;font-size:14px}.spot{display:none}}
+/* WhatsApp button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:35;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;background:#128C4A;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}
+.wa:hover{transform:translateY(-2px)}.wa svg{width:22px;height:22px;flex:none}
+body:has(.pn.on) .wa{display:none}
+@media(max-width:500px){.wa{right:14px;bottom:14px;min-height:50px;padding:0 16px}}
 @media(prefers-reduced-motion:reduce){.hs picture img{transform:none!important}}
 .hero .t{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(20px,5vw,56px)}
 .hero h1{margin:0;font-size:clamp(56px,15vw,220px)}
@@ -194,7 +215,7 @@ function fb(i){var d=document.createElement('div');d.className='ph';d.innerHTML=
 </script>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp"><img class="sp-shoe" src="logo-shoe.png" alt=""><img class="sp-txt" src="logo-text.png" alt="Urban Drip"><div class="sp-bar"><i></i></div></div></div>
+<div id="splash" aria-hidden="true"><div class="sp"><img class="sp-shoe" src="logo-shoe.svg" alt=""><img class="sp-txt" src="logo-text.svg" alt="Urban Drip"><div class="sp-bar"><i></i></div></div></div>
 <script>
 {/* Opening screen: plays once per visit, then slides up. */
 const s=document.getElementById('splash');let seen=false;try{seen=sessionStorage.getItem('ud-splash')}catch(e){}
@@ -209,7 +230,7 @@ if(seen){s.remove()}else{
   <div class="hd">
     <nav aria-label="Menu"><a href="#homme">Homme</a><a href="#femme">Femme</a><a href="#tous">Nouveautés</a><a href="#magasin">Magasin</a></nav>
     <button class="ib menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <a class="logo" href="#top" id="top"><img class="lg" src="logo.png" alt="Urban Drip" width="273" height="222"></a>
+    <a class="logo" href="#top" id="top"><img class="lg" src="logo.svg" alt="Urban Drip" width="254" height="200"></a>
     <div class="tools">
       <input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher un modèle">
       <button class="ib" id="cartBtn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span id="cnt">0</span></button>
@@ -219,12 +240,8 @@ if(seen){s.remove()}else{
 </header>
 
 <section class="hero" id="hero" aria-roledescription="carrousel" aria-label="À la une" tabindex="-1">
-  <div class="hs on"><img src="https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg" alt="Collection sneakers Urban Drip" data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)">
-  <div class="t">
-    <h1 style="margin:0"><img class="hl" src="logo-white.png" alt="Urban Drip"></h1>
-    <p>Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.</p>
-    <a class="btn" href="#tous">Voir la collection</a>
-  </div></div>
+  <div class="hs on left"><picture><source media="(max-width:700px)" srcset="banner-trending-m.jpg"><img src="banner-trending.jpg" alt="Trending Sneakers"></picture>
+  <div class="t"><p class="hbrand">URBAN DRIP</p><p class="heb">Sneaker shop</p><h1 class="ht">Trending Sneakers</h1><p>Iconic silhouettes. Modern style.</p><a class="btn" href="#tous">Shop Now</a></div></div>
 </section>
 
 <section class="band" id="marques" hidden>
@@ -267,10 +284,11 @@ if(seen){s.remove()}else{
 </section>
 
 <footer class="band">
-  <span style="display:flex;align-items:center;gap:12px"><img class="lg" src="logo.png" alt="" width="62" height="50">© 2026 URBAN DRIP</span>
+  <span style="display:flex;align-items:center;gap:12px"><img class="lg" src="logo.svg" alt="" width="62" height="49">© 2026 URBAN DRIP</span>
   <nav><a href="#livraison" id="delivLink">Livraison</a><a href="admin.html">Espace admin</a><a href="https://wa.me/213550340944">Contact</a></nav>
 </footer>
 
+<a class="wa" id="wa" href="https://wa.me/213550340944?text=Bonjour%20Urban%20Drip%2C%20" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18L4 28l6.2-1.6A12 12 0 1 0 16 4z"/><path d="M12 12c0 4.5 3.5 8 8 8l1.5-2.5-3-1.5-1.5 1.5c-1.5-.5-2.5-1.5-3-3l1.5-1.5-1.5-3z"/></svg><span>WhatsApp</span></a>
 <div class="ov" id="ov"></div>
 <script src="config.js?v=20261129b"></script>
 <script src="shop-data.js?v=20261129b"></script>
@@ -298,17 +316,28 @@ const inGen=p=>gen==='tous'||(p.g||'mixte')==='mixte'||p.g===gen;
 const GT={tous:'Derniers drops',homme:'Homme',femme:'Femme'};
 /* ---- hero slider ---- */
 let HS=[],hi=0,ht=null,hpause=false;
-const HDEF=[{d:'https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg',m:'',title:'',text:"Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.",btn:'Voir la collection',link:'#tous'}];
+const HDEF=[UD.BANNER];
 const safeLink=l=>/^#[a-z0-9-]+$/i.test(l||'')?l:'';
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function hero(){
   const l=HS.length?HS:HDEF,h=$('#hero');
-  h.innerHTML=l.map((s,i)=>{const lk=safeLink(s.link),bare=!s.title&&!s.text&&!s.btn&&HS.length,tg=i?'h2':'h1';
-    return `<div class="hs ${bare?'bare':''}" aria-roledescription="diapositive" aria-label="${i+1} sur ${l.length}"><picture>${s.m?`<source media="(max-width:700px)" srcset="${esc(s.m)}">`:''}<img src="${esc(s.d)}" alt="${esc(s.title||'Urban Drip')}" ${i?'loading="lazy"':''} data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)"></picture>
-    ${lk?`<a class="hlink" href="${lk}" tabindex="-1" aria-hidden="true"></a>`:''}
-    ${bare?'':`<div class="t">${s.title?`<${tg} class="ht wm">${esc(s.title)}</${tg}>`:`<${tg} style="margin:0"><img class="hl" src="logo-white.png" alt="Urban Drip"></${tg}>`}${s.text?`<p>${esc(s.text)}</p>`:''}${s.btn&&lk?`<a class="btn" href="${lk}">${esc(s.btn)}</a>`:''}</div>`}</div>`}).join('')
+  h.innerHTML=l.map((s,i)=>{const lk=safeLink(s.link),bare=!s.title&&!s.text&&!s.btn&&!s.eyebrow&&!s.brand,tg=i?'h2':'h1',left=s.layout==='gauche';
+    const title=s.title?`<${tg} class="ht ${left?'':'wm'}">${esc(s.title)}</${tg}>`:left?'':`<${tg} style="margin:0"><img class="hl" src="logo-white.svg" alt="Urban Drip"></${tg}>`;
+    const spots=(s.spots||[]).filter(p=>p&&p.label).map(p=>{const pl=safeLink(p.link),tag=pl?'a':'div';return `<${tag} class="spot ${p.side==='l'?'l':'r'}" data-x="${+p.x||0}" data-y="${+p.y||0}" ${pl?`href="${pl}"`:''}><i></i><b></b><span>${esc(p.label)}</span></${tag}>`}).join('');
+    return `<div class="hs ${bare?'bare':''} ${left?'left':''}" aria-roledescription="diapositive" aria-label="${i+1} sur ${l.length}"><picture>${s.m?`<source media="(max-width:700px)" srcset="${esc(s.m)}">`:''}<img src="${esc(s.d)}" alt="${esc(s.title||'Urban Drip')}" ${i?'loading="lazy"':''} data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)"></picture>
+    ${lk?`<a class="hlink" href="${lk}" tabindex="-1" aria-hidden="true"></a>`:''}${spots}
+    ${bare?'':`<div class="t">${s.brand?'<p class="hbrand">URBAN DRIP</p>':''}${s.eyebrow?`<p class="heb">${esc(s.eyebrow)}</p>`:''}${title}${s.text?`<p>${esc(s.text)}</p>`:''}${s.btn&&lk?`<a class="btn" href="${lk}">${esc(s.btn)}${left?ARR:''}</a>`:''}</div>`}</div>`}).join('')
     +(l.length>1?`<div class="hc"><button class="ha" data-h="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hbs">${l.map((_,i)=>`<button class="hb" data-i="${i}" aria-label="Image ${i+1}"></button>`).join('')}</div><button class="ha" data-h="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>`:'');
-  hgo(0);
+  h.querySelectorAll('.hs').forEach(sl=>{const im=sl.querySelector('picture img');if(im&&!im.complete)im.addEventListener('load',spots)});
+  spots();hgo(0);
 }
+// Keep the product tags on the shoes whatever the screen size (the photo is cropped to fill the banner).
+function spots(){const h=$('#hero'),W=h.clientWidth,H=h.clientHeight;
+  h.querySelectorAll('.hs').forEach(sl=>{const im=sl.querySelector('picture img');if(!im||!im.naturalWidth)return;
+    sl.querySelectorAll('.spot').forEach(p=>{const [x,y]=UD.toBox(W,H,im.naturalWidth,im.naturalHeight,+p.dataset.x,+p.dataset.y);p.style.left=x+'px';p.style.top=y+'px';p.hidden=x<8||y<8||x>W-8||y>H-8;
+      if(!p.hidden){const want=p.dataset.side||(p.dataset.side=p.classList.contains('l')?'l':'r'),sw=p.querySelector('span').offsetWidth+40;
+        const side=want==='r'&&x+sw>W-12?'l':want==='l'&&x-sw<12?'r':want;p.classList.toggle('l',side==='l');p.classList.toggle('r',side==='r')}})})}
+new ResizeObserver(spots).observe($('#hero'));
 function hgo(i){
   const l=document.querySelectorAll('.hs');if(!l.length)return;hi=(i+l.length)%l.length;
   l.forEach((s,k)=>{s.classList.toggle('on',k===hi);s.inert=k!==hi});
@@ -330,14 +359,14 @@ const GL={homme:'Homme',femme:'Femme',mixte:'Homme · Femme'};
 function brands(){
   const l=B.filter(b=>P.some(p=>p.b===b.name));$('#marques').hidden=!l.length;
   $('#brands').innerHTML=l.map((b,i)=>{const n=P.filter(p=>p.b===b.name).length,img=b.img||(P.find(p=>p.b===b.name)||{}).th;
-    return `<a class="bc" href="#marque-${UD.slug(b.name)}" style="--c:${esc(b.color||'#eee')};--t:${UD.ink(b.color)}"><span class="bn">${String(i+1).padStart(2,'0')}</span><img class="wmk" src="logo-shoe.png" alt="" style="${UD.ink(b.color)==='#ffffff'?'filter:invert(1)':''}">${img?`<img class="bi" src="${esc(img)}" alt="${esc(b.name)}" loading="lazy" onerror="this.remove()">`:''}<span class="bt"><b>${esc(b.name)}</b><small>${n} produit${n>1?'s':''}</small></span><span class="ba">${ARW}</span></a>`}).join('');
+    return `<a class="bc" href="#marque-${UD.slug(b.name)}" style="--c:${esc(b.color||'#eee')};--t:${UD.ink(b.color)}"><span class="bn">${String(i+1).padStart(2,'0')}</span><img class="wmk" src="logo-shoe.svg" alt="" style="${UD.ink(b.color)==='#ffffff'?'filter:invert(1)':''}">${img?`<img class="bi" src="${esc(img)}" alt="${esc(b.name)}" loading="lazy" onerror="this.remove()">`:''}<span class="bt"><b>${esc(b.name)}</b><small>${n} produit${n>1?'s':''}</small></span><span class="ba">${ARW}</span></a>`}).join('');
 }
 function rail(){
   let l=P.filter(p=>p.top).sort((a,b)=>String(a.topAt).localeCompare(String(b.topAt)));if(!l.length)l=P;l=l.slice(0,10);
   $('#top10').hidden=!l.length;
   $('#rail').innerHTML=l.map(p=>{const sale=p.op>p.p,n=avail(p).length;
     return `<a class="tc" href="#produit-${esc(p.id)}"><div class="ti">${!n?'<span class="pc lt">Épuisé</span>':sale?`<span class="pc">-${Math.round(100-p.p*100/p.op)}%</span>`:p.tag?`<span class="pc lt">${esc(p.tag)}</span>`:''}${im(p,p.th)}</div><span class="gl">${GL[p.g||'mixte']}</span><span class="tn">${esc(p.n)}</span><span class="tr"><span class="pz ${sale?'sale':''}">${da(p.p)}${sale?`<s>${da(p.op)}</s>`:''}</span><small>${n} taille${n>1?'s':''}</small></span></a>`}).join('')
-    +`<a class="tc end" href="#tous"><img class="wmk" src="logo-shoe.png" alt=""><b>${P.length}</b><span>produits Urban Drip</span><span class="go">Tout voir ${ARW.replace('width="2"','width="2" style="width:16px;height:16px"')}</span></a>`;
+    +`<a class="tc end" href="#tous"><img class="wmk" src="logo-shoe.svg" alt=""><b>${P.length}</b><span>produits Urban Drip</span><span class="go">Tout voir ${ARW.replace('width="2"','width="2" style="width:16px;height:16px"')}</span></a>`;
   railUI();
 }
 const R=$('#rail');
@@ -456,7 +485,56 @@ function checkout(){
 function done(o,saved){
   const txt=`Nouvelle commande ${o.ref}\n${o.items.map(i=>`${i.qty} × ${i.name} — pointure ${i.size}`).join('\n')}\nNom : ${o.name}\nTél : ${o.phone}\nWilaya : ${o.wilaya} — ${o.commune}\nLivraison : ${o.delivery}${o.t==='dom'?' — '+o.address:''}\nTotal : ${da(o.total)}${o.note?'\nRemarque : '+o.note:''}`;
   cart=[];save();
-  $('#pCo').innerHTML=top('Commande')+`<div class="ok"><span class="up">Commande ${o.ref}</span><h3>Merci ${esc(o.name.split(' ')[0])} !</h3><p>${saved?'Votre commande est bien enregistrée. Nous vous appelons au '+esc(o.phone)+' pour la confirmer.':'Dernière étape : envoyez votre commande sur WhatsApp pour que nous la confirmions.'}</p><p style="font-size:20px;font-weight:600">Total : ${da(o.total)}</p><a class="btn" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${saved?'Nous écrire sur WhatsApp':'Envoyer sur WhatsApp'}</a><button class="btn ghost" data-x>Retour à la boutique</button></div>`;
+  $('#pCo').innerHTML=top('Commande')+`<div class="ok"><span class="up">Commande ${o.ref}</span><h3>Merci ${esc(o.name.split(' ')[0])} !</h3><p>${saved?'Votre commande est bien enregistrée. Nous vous appelons au '+esc(o.phone)+' pour la confirmer.':'Dernière étape : envoyez votre commande sur WhatsApp pour que nous la confirmions.'}</p><p style="font-size:20px;font-weight:600">Total : ${da(o.total)}</p><a class="btn" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${saved?'Nous écrire sur WhatsApp':'Envoyer sur WhatsApp'}</a><button class="btn ghost" id="rcpt">Télécharger le reçu (PDF)</button><p class="hint" id="rcm" style="margin:0;font-size:13px;color:var(--mute)"></p><button class="btn ghost" data-x>Retour à la boutique</button></div>`;
+  const b=$('#rcpt'),m=$('#rcm');
+  const go=async auto=>{b.disabled=true;b.textContent='Préparation du reçu…';
+    try{await receipt(o);m.textContent='Reçu téléchargé : Urban-Drip-'+o.ref+'.pdf'}catch(e){m.textContent=auto?'':'Le reçu n\'a pas pu être créé. Faites une capture d\'écran de cette page.'}
+    b.disabled=false;b.textContent='Télécharger le reçu (PDF)'};
+  b.onclick=()=>go(false);go(true);
+}
+/* ---- PDF receipt: built as an A4 page (so Arabic names render), then saved as PDF ---- */
+const loadJS=(src,test)=>new Promise((ok,ko)=>{if(test())return ok();const s=document.createElement('script');s.src=src;s.onload=()=>test()?ok():ko(new Error(src));s.onerror=()=>ko(new Error(src));document.head.appendChild(s)});
+async function receipt(o){
+  await Promise.all([loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>window.html2canvas),loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf)]);
+  const d=new Date(o.createdAt||Date.now()),when=d.toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const row=(k,v)=>`<tr><td style="color:#6d6d6d;padding:3px 14px 3px 0;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:3px 0"><bdi>${v}</bdi></td></tr>`;
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;left:-10000px;top:0;width:794px;min-height:1123px;background:#fff;color:#111;font:14px/1.5 Inter,Arial,sans-serif;padding:52px 60px;box-sizing:border-box';
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+    <img src="logo-hd.png" style="height:118px;width:auto" alt="">
+    <div style="text-align:right"><div style="font:800 26px/1.1 Inter,Arial,sans-serif;letter-spacing:.01em">REÇU DE COMMANDE</div>
+      <div style="margin-top:10px;font-size:15px;font-weight:600">N° ${esc(o.ref)}</div><div style="color:#6d6d6d">${esc(when)}</div>
+      <div style="display:inline-block;margin-top:10px;border:1.5px solid #111;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.04em">PAIEMENT À LA LIVRAISON</div></div></div>
+  <div style="height:2px;background:#111;margin:26px 0 22px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+    <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:6px">CLIENT</div><table style="border-collapse:collapse">${row('Nom',esc(o.name))}${row('Téléphone',esc(o.phone))}</table></div>
+    <div><div style="font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:6px">LIVRAISON</div><table style="border-collapse:collapse">${row('Wilaya',esc(String(o.w).padStart(2,'0')+' — '+o.wilaya))}${row('Commune',esc(o.commune))}${row('Mode',o.t==='dom'?'À domicile':'Au bureau (stop desk)')}${o.t==='dom'&&o.address?row('Adresse',esc(o.address)):''}${row('Transporteur','E-COM Delivery')}</table></div></div>
+  <table style="width:100%;border-collapse:collapse;margin-top:30px">
+    <thead><tr style="background:#111;color:#fff;font-size:12px;letter-spacing:.05em"><th style="text-align:left;padding:10px 12px">ARTICLE</th><th style="padding:10px 8px">POINTURE</th><th style="padding:10px 8px">QTÉ</th><th style="text-align:right;padding:10px 8px">PRIX</th><th style="text-align:right;padding:10px 12px">TOTAL</th></tr></thead>
+    <tbody>${o.items.map(i=>`<tr style="border-bottom:1px solid #e6e6e6"><td style="padding:12px;text-transform:uppercase;font-size:13px">${esc(i.name)}</td><td style="text-align:center;padding:12px 8px">${esc(i.size)}</td><td style="text-align:center;padding:12px 8px">${i.qty}</td><td style="text-align:right;padding:12px 8px;white-space:nowrap">${da(i.price)}</td><td style="text-align:right;padding:12px;white-space:nowrap;font-weight:600">${da(i.price*i.qty)}</td></tr>`).join('')}</tbody></table>
+  <div style="display:flex;justify-content:flex-end;margin-top:18px"><table style="border-collapse:collapse;min-width:330px">
+    <tr><td style="padding:6px 12px;color:#6d6d6d">Sous-total (${o.items.reduce((a,i)=>a+i.qty,0)} paire${o.items.reduce((a,i)=>a+i.qty,0)>1?'s':''})</td><td style="padding:6px 12px;text-align:right;white-space:nowrap">${da(o.subtotal)}</td></tr>
+    <tr><td style="padding:6px 12px;color:#6d6d6d">Livraison ${o.t==='dom'?'à domicile':'au bureau'} — ${esc(o.wilaya)}</td><td style="padding:6px 12px;text-align:right;white-space:nowrap">${da(o.fee)}</td></tr>
+    <tr style="background:#111;color:#fff"><td style="padding:12px;font-weight:700;font-size:15px">TOTAL À PAYER</td><td style="padding:12px;text-align:right;font-weight:800;font-size:20px;white-space:nowrap">${da(o.total)}</td></tr></table></div>
+  ${o.note?`<div style="margin-top:22px;font-size:13px"><b>Remarque :</b> <bdi>${esc(o.note)}</bdi></div>`:''}
+  <div style="margin-top:30px;background:#f3f3f1;padding:16px 18px;font-size:13px;line-height:1.7">
+    <b>Comment ça se passe ?</b><br>1. Nous vous appelons au <b>${esc(o.phone)}</b> pour confirmer la commande.<br>2. Votre colis est expédié avec E-COM Delivery (24 à 72 h selon la wilaya).<br>3. À la réception, vous ouvrez le colis, vous essayez, puis vous payez <b>${da(o.total)}</b> en espèces.<br>Pas la bonne pointure ? Contactez-nous pour un échange.</div>
+  <div style="margin-top:44px;padding-top:16px;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#6d6d6d">
+    <div><b style="color:#111">URBAN DRIP</b><br>Bou Ismail, Tipaza — Algérie</div>
+    <div style="text-align:center">WhatsApp<br><b style="color:#111">0550 34 09 44 · 0542 29 64 45</b></div>
+    <div style="text-align:right">Instagram · TikTok<br><b style="color:#111">@urbandrip.dz</b></div></div>
+  <div style="text-align:center;margin-top:26px;font:800 15px Inter,Arial,sans-serif;letter-spacing:.04em">MERCI POUR VOTRE COMMANDE !</div>`;
+  document.body.appendChild(el);
+  try{
+    await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const c=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true}),h=c.height*210/c.width;
+    doc.setProperties({title:'Reçu Urban Drip '+o.ref,author:'Urban Drip'});
+    const img=c.toDataURL('image/jpeg',.92);let y=0;
+    doc.addImage(img,'JPEG',0,0,210,h);while(h+y>297.5){y-=297;doc.addPage();doc.addImage(img,'JPEG',0,y,210,h)}
+    doc.save('Urban-Drip-'+o.ref+'.pdf');
+  }finally{el.remove()}
 }
 
 /* delivery info */
@@ -475,6 +553,7 @@ function route(){const h=location.hash.slice(1);
   if(GT[h]){filt='Tous';setGen(h);open(null);$('#nouveautes').scrollIntoView({behavior:'smooth'});return}open(null)}
 window.addEventListener('hashchange',route);
 async function init(){
+  hero();
   if(UD.on())UD.get('settings','delivery').then(d=>{(d.rates||[]).forEach(r=>{if(r&&r.w)RATES[r.w]={dom:r.dom??null,bur:r.bur??null}})}).catch(()=>{});
   if(UD.on())UD.list('slides').then(l=>{HS=l.filter(s=>s.active!==false&&s.d).sort((a,b)=>(a.order||99)-(b.order||99));if(HS.length)hero()}).catch(()=>{});
   if(UD.on()){$('#grid').innerHTML='<p class="empty">Chargement des modèles…</p>';

@@ -62,5 +62,12 @@ window.UD = (() => {
   const ink = hex => { const n=parseInt(String(hex||'#fff').slice(1),16), r=n>>16&255, g=n>>8&255, b=n&255; return (r*299+g*587+b*114)/1000 > 150 ? '#111111' : '#ffffff'; };
   // Brands built from the products, for when none were added in the admin yet.
   const brandsFrom = P => [...new Set(P.map(p=>p.b))].map((name,i)=>({id:'b-'+slug(name),name,img:(P.find(p=>p.b===name)||{}).th||'',color:PALETTE[i%PALETTE.length],order:i+1}));
-  return {C, W, SEED, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
+  // Banner tags: image fraction (fx,fy) -> pixel position inside a box shown with object-fit:cover, and back.
+  const cover = (cw,ch,iw,ih) => { const k=Math.max(cw/iw,ch/ih); return {k, ox:(iw*k-cw)/2, oy:(ih*k-ch)/2}; };
+  const toBox = (cw,ch,iw,ih,fx,fy) => { const c=cover(cw,ch,iw,ih); return [fx*iw*c.k-c.ox, fy*ih*c.k-c.oy]; };
+  const toImg = (cw,ch,iw,ih,px,py) => { const c=cover(cw,ch,iw,ih); return [(px+c.ox)/(iw*c.k), (py+c.oy)/(ih*c.k)]; };
+  // Default banner shipped with the site (shown until the admin adds banners).
+  const BANNER = {id:'trending',d:'banner-trending.jpg',m:'banner-trending-m.jpg',layout:'gauche',brand:true,eyebrow:'Sneaker shop',title:'Trending Sneakers',text:'Iconic silhouettes. Modern style.',btn:'Shop Now',link:'#tous',
+    spots:[{x:.395,y:.80,label:'Nike V2K Runner',link:'#produit-m12',side:'l'},{x:.80,y:.735,label:'New Balance V5 Runner Burgundy',link:'',side:'r'}],order:1,active:true};
+  return {C, W, SEED, toBox, toImg, BANNER, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
 })();
