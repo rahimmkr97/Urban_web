@@ -9,7 +9,7 @@ Site 100 % statique (HTML + JavaScript, sans serveur ni installation). Les donn�
 | Fichier | Rôle |
 |---|---|
 | `index.html` | La boutique : catégories Homme / Femme, fiches produits, panier, commande |
-| `admin.html` | L'espace admin : commandes (statuts, stock), modèles (photos, pointures, stock, « plus demandés ») et marques |
+| `admin.html` | L'espace admin : commandes (statuts, stock), modèles (photos, pointures, stock, « plus demandés »), marques, bannières et tarifs de livraison |
 | `config.js` | **Les réglages** : WhatsApp, Firebase, prix de livraison. C'est le seul fichier à modifier |
 | `shop-data.js` | Les 8 modèles de départ et la connexion à Firebase |
 
@@ -37,12 +37,14 @@ Sans Firebase, la boutique affiche les 8 modèles de départ, les commandes part
 
 ## À faire avant l'ouverture
 
-- Remplacer les **prix de livraison** dans `config.js` (`zones`) par les tarifs E-com Delivery.
+- Dans l'admin, onglet **Livraison** : cliquez **Coller les tarifs E-COM**, collez le tableau des tarifs de votre compte E-COM Delivery, vérifiez, puis **Enregistrer**. Le client voit alors le prix exact de sa wilaya.
 - Vérifier la **catégorie** (Homme / Femme / Mixte) de chaque modèle dans l'admin.
 
 ## Collections Firestore
 
 - `products` — un document par modèle (nom, marque, catégorie, prix, pointures + stock, miniature)
+- `settings/delivery` — les tarifs de livraison E-COM par wilaya (domicile, bureau)
+- `slides` — les bannières qui défilent en haut de la boutique (photo ordinateur, photo téléphone, titre, texte, bouton, lien, ordre)
 - `brands` — les marques de « Nos marques » (nom, photo, couleur, ordre)
 - `productPhotos` — les photos de chaque modèle (même identifiant que le modèle)
 - `orders` — les commandes de la boutique (statut : nouvelle, confirmee, expediee, livree, retour, annulee)

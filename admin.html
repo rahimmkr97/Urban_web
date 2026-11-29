@@ -75,6 +75,26 @@ main{padding:clamp(18px,3vw,36px) max(3vw,16px);max-width:1240px;margin:0 auto}
 .bc .bt{position:absolute;left:18px;bottom:18px;right:18px;display:grid;gap:2px}.bc b{font:800 20px/1.1 Inter,sans-serif;text-transform:uppercase}.bc small{font-size:13px;opacity:.65}
 .sws{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.swb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);cursor:pointer}.sws input[type=color]{width:52px;height:42px;padding:2px;min-height:0}
 .star{color:#b8860b}
+.sgr{display:grid;gap:16px}
+.rt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}@media(max-width:820px){.rt{grid-template-columns:1fr}}
+.rr{display:grid;grid-template-columns:34px minmax(0,1fr) 100px 100px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.rr input{min-height:38px;padding:6px 8px;text-align:right}.rr.hd{font-size:12px;color:var(--mute);border:0}.rr .n{color:var(--mute);font-size:12px}
+.rr.miss .n,.rr.miss span{color:var(--red)}
+.fill{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;background:var(--soft);padding:12px;margin-bottom:16px}.fill input{width:100px;min-height:38px;padding:6px 8px}
+.dirty{background:#fff4c2;color:#5b4a00;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.dlg textarea{min-height:180px;font:13px/1.5 ui-monospace,monospace}
+.sr{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) auto;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+@media(max-width:820px){.sr{grid-template-columns:1fr}}
+.sp{position:relative;aspect-ratio:16/7;background:#151515;overflow:hidden;color:#fff;border-radius:10px}
+.sp.mob{aspect-ratio:3/4;border-radius:14px}
+.sp img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}.sp.bare::after{display:none}
+.sp .t{position:absolute;z-index:1;left:6%;right:6%;bottom:9%;display:grid;gap:6px;justify-items:start}
+.sp .t b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(16px,2.2vw,26px);line-height:.95;text-transform:none}
+.sp .t img{width:34%;max-width:120px}.sp .t span{font-size:11px;max-width:40ch;opacity:.95}.sp .t i{font-style:normal;background:#fff;color:#111;font-size:10px;font-weight:700;padding:5px 10px;text-transform:uppercase}
+.sp .no{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px}
+.prevs{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:12px;align-items:end}
+.ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.ph2{grid-template-columns:1fr}}
 .empty{padding:50px 20px;text-align:center;display:grid;gap:14px;justify-items:center;background:var(--soft)}
 /* editor */
 .pn{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
@@ -99,7 +119,7 @@ main{padding:clamp(18px,3vw,36px) max(3vw,16px);max-width:1240px;margin:0 auto}
 .szh{font-size:12px;color:var(--mute)}
 .xb{background:none;border:1px solid var(--line);height:40px;cursor:pointer}
 .gen{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.gen input{width:70px;min-height:38px;padding:6px}
-.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}.sw input{width:20px;min-height:20px;accent-color:var(--ink)}
+.f .sw,.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}.sw input{width:20px;min-height:20px;accent-color:var(--ink)}
 .bot{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:10px max(3vw,16px);display:flex;gap:10px;justify-content:flex-end;align-items:center}
 .bot .msg{margin-right:auto}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;place-items:center;padding:20px}.dlg.on{display:grid}
@@ -163,7 +183,7 @@ let L=[],q='',O=[],of='all',oq='',tab='orders',timer=null;
 async function app(){
   $('#root').innerHTML=`${DEMO?'<div class="demo">Mode démo : exemples de commandes, rien n\'est enregistré. Ajoutez Firebase dans config.js pour gérer la vraie boutique.</div>':''}
   <div class="top"><img class="lg" src="logo.png" alt="Urban Drip"><span class="who">Admin · ${esc(S.email)}</span><a class="btn ghost sm" href="index.html" target="_blank" rel="noopener">Voir la boutique</a><button class="btn ghost sm" id="out">Déconnexion</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="orders">Commandes <span class="n" id="newN" hidden></span></button><button class="tab" role="tab" data-t="products">Modèles</button><button class="tab" role="tab" data-t="brands">Marques</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="orders">Commandes <span class="n" id="newN" hidden></span></button><button class="tab" role="tab" data-t="products">Modèles</button><button class="tab" role="tab" data-t="brands">Marques</button><button class="tab" role="tab" data-t="slides">Bannières</button><button class="tab" role="tab" data-t="delivery">Livraison</button></div>
   <main id="main"></main>`;
   $('#out').onclick=()=>{clearInterval(timer);S=null;keep();login()};
   document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)show(t.dataset.t)};
@@ -172,6 +192,8 @@ async function app(){
 function show(t){
   tab=t;clearInterval(timer);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
   if(t==='brands')return brandsView();
+  if(t==='slides')return slidesView();
+  if(t==='delivery')return ratesView();
   if(t==='products'){
     $('#main').innerHTML=`<div class="tb"><h2>Modèles</h2><input id="q" type="search" placeholder="Rechercher un modèle" aria-label="Rechercher" value="${esc(q)}"><button class="btn" id="new">+ Ajouter un modèle</button></div><p class="hint" id="cnt"></p><div class="list" id="list"><p class="hint" style="padding:20px 0">Chargement…</p></div>`;
     $('#new').onclick=()=>edit(null);
@@ -354,7 +376,7 @@ async function save(e){
     const wasNew=E.isNew;E.dirty=false;closeEd();toast(wasNew?'Modèle ajouté à la boutique':'Modèle mis à jour');await reload();
   }catch(err){m.textContent='Erreur : '+err.message;sv.disabled=false;sv.textContent='Enregistrer'}
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#dlg').classList.contains('on'))$('#dlg').classList.remove('on');else if(E)closeEd();else if(BE)closeB()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#dlg').classList.contains('on'))$('#dlg').classList.remove('on');else if(E)closeEd();else if(BE)closeB();else if(SE)closeS()}});
 
 /* ---------- brands ---------- */
 let BR=[],BE=null;
@@ -422,6 +444,129 @@ async function saveBrand(e){
     if(old&&old!==name){const ps=L.filter(p=>p.b===old);for(const p of ps)await api.save(p.id,{...clean(p),b:name});if(ps.length)toast(ps.length+' modèle(s) renommé(s) vers '+name)}
     BE.dirty=false;closeB();if(!old||old===name)toast(old?'Marque mise à jour':'Marque ajoutée');brandsView();
   }catch(err){m.textContent='Erreur : '+err.message;sv.disabled=false;sv.textContent='Enregistrer'}
+}
+
+/* ---------- banners (hero slider) ---------- */
+let SL=[],SE=null;
+mem.s=[{id:'s1',d:'https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg',m:'',title:'',text:"Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.",btn:'Voir la collection',link:'#tous',order:1,active:true}];
+api.slides=async()=>(DEMO?mem.s.map(s=>({...s})):await UD.list('slides',await tok())).sort((a,b)=>(a.order||99)-(b.order||99));
+api.saveSlide=async s=>{const {id,...d}=s;if(DEMO){const i=mem.s.findIndex(x=>x.id===id);i<0?mem.s.push({...s}):mem.s[i]={...s};return}await UD.put('slides',id,d,await tok())};
+api.delSlide=async id=>{if(DEMO){mem.s=mem.s.filter(x=>x.id!==id);return}await UD.del('slides',id,await tok())};
+const linkOpts=()=>[['','Aucun lien'],['#tous','Tout le catalogue'],['#homme','Homme'],['#femme','Femme'],...BR.map(b=>['#marque-'+UD.slug(b.name),'Marque : '+b.name]),...L.map(p=>['#produit-'+p.id,'Modèle : '+p.n])];
+const linkName=l=>(linkOpts().find(o=>o[0]===l)||[l,l||'Aucun lien'])[1];
+function slidePrev(s,mob){const img=mob?(s.m||s.d):s.d,bare=!s.title&&!s.text&&!s.btn;
+  return `<div class="sp ${mob?'mob':''} ${bare?'bare':''}">${img?`<img class="bg" src="${esc(img)}" alt="">`:'<span class="no">Pas de photo</span>'}${bare?'':`<div class="t">${s.title?`<b>${esc(s.title)}</b>`:'<img src="logo-white.png" alt="">'}${s.text?`<span>${esc(s.text)}</span>`:''}${s.btn&&s.link?`<i>${esc(s.btn)}</i>`:''}</div>`}</div>`}
+async function slidesView(){
+  $('#main').innerHTML=`<div class="tb"><h2>Bannières</h2><button class="btn" id="ns">+ Ajouter une bannière</button></div><p class="hint" style="margin:-6px 0 18px">Les grandes photos en haut de la boutique. Elles défilent toutes les 6 secondes, dans cet ordre. Conseillé : 3 à 5 bannières.</p><div class="sgr" id="sl"><p class="hint">Chargement…</p></div>`;
+  $('#ns').onclick=()=>slideEd(null);$('#sl').onclick=onSlide;
+  try{[SL,L,BR]=await Promise.all([api.slides(),api.list(),api.brands().catch(()=>[])]);slist()}catch(e){$('#sl').innerHTML=`<p class="msg">Impossible de charger les bannières : ${esc(e.message)}</p>`}
+}
+function slist(){
+  if(!SL.length){$('#sl').innerHTML=`<div class="empty"><b>Aucune bannière</b><p class="hint">La boutique affiche la photo par défaut avec le logo. Ajoutez vos propres photos pour les faire défiler.</p><button class="btn" data-a="snew">+ Ajouter une bannière</button></div>`;return}
+  $('#sl').innerHTML=SL.map((s,i)=>`<div class="sr" data-id="${esc(s.id)}">${slidePrev(s)}<div><b>${esc(s.title||'Bannière '+(i+1))}</b><p class="hint">Position ${i+1} · ${esc(linkName(s.link))}${s.m?' · photo téléphone ✓':''}</p><span class="pill ${s.active!==false?'on':'off'}" style="display:inline-block;margin-top:6px">${s.active!==false?'En ligne':'Masquée'}</span></div>
+    <div class="acts"><button class="btn ghost sm" data-a="sup" aria-label="Monter" ${i?'':'disabled'}>▲</button><button class="btn ghost sm" data-a="sdown" aria-label="Descendre" ${i<SL.length-1?'':'disabled'}>▼</button><button class="btn ghost sm" data-a="sed">Modifier</button><button class="btn ghost sm" data-a="svis">${s.active!==false?'Masquer':'Afficher'}</button><button class="btn ghost sm" data-a="sdel">Supprimer</button></div></div>`).join('');
+}
+async function onSlide(e){
+  const x=e.target.closest('[data-a]');if(!x)return;const a=x.dataset.a,id=x.closest('.sr')?.dataset.id,i=SL.findIndex(s=>s.id===id),s=SL[i];
+  if(a==='snew')return slideEd(null);
+  if(a==='sed')return slideEd(s);
+  if(a==='sup'||a==='sdown'){const j=i+(a==='sup'?-1:1);[SL[i],SL[j]]=[SL[j],SL[i]];x.disabled=true;try{for(const [k,sl] of SL.entries())if(sl.order!==k+1){sl.order=k+1;await api.saveSlide(sl)}slist()}catch(err){toast('Erreur : '+err.message)}}
+  if(a==='svis'){x.disabled=true;try{s.active=s.active===false;await api.saveSlide(s);slist();toast(s.active?'Bannière remise en ligne':'Bannière masquée')}catch(err){toast('Erreur : '+err.message)}}
+  if(a==='sdel')ask('Supprimer cette bannière ?','La photo sera retirée de la boutique définitivement. Pour la cacher seulement, utilisez « Masquer ».','Supprimer',async()=>{try{await api.delSlide(s.id);SL.splice(i,1);slist();toast('Bannière supprimée')}catch(err){toast('Erreur : '+err.message)}});
+}
+async function shrinkTo(file,max){const u=URL.createObjectURL(file);try{return draw(await loadImg(u),max,.74)}finally{URL.revokeObjectURL(u)}}
+function slideEd(s){
+  SE={id:s?s.id:'s'+Date.now().toString(36),orig:s,d:s?.d||'',m:s?.m||'',dirty:false};
+  $('#ed').innerHTML=`<div class="ph"><h3>${s?'Modifier la bannière':'Nouvelle bannière'}</h3><button class="btn ghost sm" data-c>Fermer</button></div>
+  <form class="ed" id="sf" novalidate style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+    <div><p class="sec">Aperçu — ordinateur et téléphone</p><div class="prevs" id="sprev"></div></div>
+    <div class="f">
+      <div class="ph2">
+        <div><p class="sec">Photo ordinateur <span class="req">*</span></p><label class="drop"><b>${s?.d?'Remplacer':'Choisir'}</b><span class="hint">Format large, ex. 1920 × 900</span><input type="file" id="sfd" accept="image/*" hidden></label></div>
+        <div><p class="sec">Photo téléphone</p><label class="drop"><b>${s?.m?'Remplacer':'Choisir'}</b><span class="hint">Optionnel · format haut, ex. 1080 × 1350</span><input type="file" id="sfm" accept="image/*" hidden></label>${s?.m?'<button type="button" class="btn ghost sm" id="sfmx" style="margin-top:6px">Retirer la photo téléphone</button>':''}</div>
+      </div>
+      <label>Titre<input name="title" value="${esc(s?.title)}" placeholder="Vide = le logo Urban Drip s'affiche"></label>
+      <label>Texte<textarea name="text" rows="2" placeholder="ex. Nouvelle collection Salomon, livraison 58 wilayas">${esc(s?.text)}</textarea></label>
+      <div class="two"><label>Texte du bouton<input name="btn" value="${esc(s?.btn)}" placeholder="ex. Découvrir"></label>
+      <label>Le bouton mène vers<select name="link">${linkOpts().map(([v,t])=>`<option value="${esc(v)}" ${(s?.link||'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
+      <p class="hint" style="margin-top:-6px">Titre, texte et bouton vides = la photo seule (pratique pour une affiche déjà prête). Avec un lien, toute la photo est cliquable.</p>
+      <label class="sw"><input type="checkbox" name="active" ${s?.active===false?'':'checked'}> En ligne sur la boutique</label>
+    </div>
+    <div class="bot"><p class="msg" id="sm"></p><button type="button" class="btn ghost" data-c>Annuler</button><button class="btn" id="ssv">Enregistrer</button></div>
+  </form>`;
+  const f=$('#sf'),val=()=>({...Object.fromEntries(new FormData(f)),d:SE.d,m:SE.m});
+  const prev=()=>{const v=val();$('#sprev').innerHTML=slidePrev(v)+slidePrev(v,true)};prev();
+  f.oninput=()=>{SE.dirty=true;prev()};
+  const pick=(inp,key,max)=>inp.onchange=async e=>{const fl=e.target.files[0];if(!fl)return;toast('Préparation de la photo…');try{SE[key]=await shrinkTo(fl,max);SE.dirty=true;prev()}catch(err){toast('Photo illisible')}};
+  pick($('#sfd'),'d',1920);pick($('#sfm'),'m',1080);
+  if($('#sfmx'))$('#sfmx').onclick=()=>{SE.m='';SE.dirty=true;$('#sfmx').remove();prev()};
+  $('#ed').querySelectorAll('[data-c]').forEach(x=>x.onclick=closeS);
+  f.onsubmit=async e=>{e.preventDefault();const v=val(),m=$('#sm');
+    if(!SE.d){m.textContent='Il manque la photo ordinateur.';return}
+    if(SE.d.length+SE.m.length>980000){m.textContent='Photos trop lourdes : choisissez une image plus petite.';return}
+    const sv=$('#ssv');sv.disabled=true;sv.textContent='Enregistrement…';
+    try{await api.saveSlide({id:SE.id,d:SE.d,m:SE.m,title:v.title.trim(),text:v.text.trim(),btn:v.btn.trim(),link:v.link,active:!!v.active,order:SE.orig?.order||SL.length+1});
+      const wasNew=!SE.orig;SE.dirty=false;closeS();toast(wasNew?'Bannière ajoutée':'Bannière mise à jour');slidesView()}
+    catch(err){m.textContent='Erreur : '+err.message;sv.disabled=false;sv.textContent='Enregistrer'}};
+  $('#ed').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeS(){const go=()=>{$('#ed').classList.remove('on');document.body.style.overflow='';SE=null};SE&&SE.dirty?ask('Quitter sans enregistrer ?','Vos modifications sur cette bannière seront perdues.','Quitter',go):go()}
+
+/* ---------- delivery prices (E-COM tariffs per wilaya) ---------- */
+let DR={},DRdirty=false;
+mem.d={rates:[]};
+api.getRates=async()=>DEMO?mem.d:UD.get('settings','delivery',await tok()).catch(e=>{if(/not found|NOT_FOUND|404/i.test(e.message))return{rates:[]};throw e});
+api.saveRates=async d=>{if(DEMO){mem.d=d;return}await UD.put('settings','delivery',d,await tok())};
+const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+async function ratesView(){
+  $('#main').innerHTML=`<div class="tb"><h2>Livraison</h2><button class="btn ghost" id="paste">Coller les tarifs E-COM</button><button class="btn" id="rsave">Enregistrer</button></div>
+  <p class="hint" style="margin:-6px 0 14px">Le prix exact que le client paie pour chaque wilaya, affiché dès qu'il choisit sa wilaya. Laissez une case vide si E-COM ne livre pas ce mode dans la wilaya. <span id="rc"></span></p>
+  <div id="rdirty"></div>
+  <div class="fill"><b>Remplir les cases vides :</b> Domicile <input id="fd" type="number" inputmode="numeric" aria-label="Prix domicile"> Bureau <input id="fb" type="number" inputmode="numeric" aria-label="Prix bureau"><button class="btn ghost sm" id="fapply">Appliquer</button><input id="rq" type="search" placeholder="Chercher une wilaya" aria-label="Chercher une wilaya" style="margin-left:auto;width:200px"></div>
+  <div class="rt" id="rt"><p class="hint">Chargement…</p></div>`;
+  $('#rsave').onclick=saveRates;$('#paste').onclick=pasteDlg;
+  $('#rq').oninput=e=>{const q=nrm(e.target.value);document.querySelectorAll('.rr[data-w]').forEach(r=>r.hidden=!!q&&!nrm(r.dataset.w+' '+UD.W[r.dataset.w-1]).includes(q))};
+  $('#fapply').onclick=()=>{const d=$('#fd').value,b=$('#fb').value;if(!d&&!b)return toast('Entrez un prix');let n=0;UD.W.forEach((_,i)=>{const r=DR[i+1]||(DR[i+1]={dom:null,bur:null});if(d&&r.dom==null){r.dom=+d;n++}if(b&&r.bur==null){r.bur=+b;n++}});mark();rtable();toast(n+' case(s) remplie(s)')};
+  try{const d=await api.getRates();DR={};(d.rates||[]).forEach(r=>{if(r.w)DR[r.w]={dom:r.dom??null,bur:r.bur??null}});const fromCfg=!(d.rates||[]).some(r=>r.dom!=null||r.bur!=null);if(fromCfg)Object.entries(UD.C.rates||{}).forEach(([w,[a,b]])=>DR[w]={dom:a,bur:b});DRdirty=false;rtable();if(fromCfg&&Object.keys(UD.C.rates||{}).length)$('#rdirty').innerHTML='<p class="dirty">Tarifs E-COM de config.js affichés. Cliquez « Enregistrer » pour les garder dans Firebase et pouvoir les modifier ici.</p>'}catch(e){$('#rt').innerHTML=`<p class="msg">Impossible de charger les tarifs : ${esc(e.message)}</p>`}
+}
+function mark(){DRdirty=true;$('#rdirty').innerHTML='<p class="dirty">Modifications non enregistrées — cliquez « Enregistrer ».</p>'}
+function rtable(){
+  const row=(n,i)=>{const w=i+1,r=DR[w]||{},miss=r.dom==null&&r.bur==null;return `<div class="rr ${miss?'miss':''}" data-w="${w}"><span class="n">${String(w).padStart(2,'0')}</span><span>${esc(n)}</span><input data-k="dom" type="number" inputmode="numeric" min="0" step="50" value="${r.dom??''}" aria-label="Domicile ${esc(n)}"><input data-k="bur" type="number" inputmode="numeric" min="0" step="50" value="${r.bur??''}" aria-label="Bureau ${esc(n)}"></div>`};
+  const hd='<div class="rr hd"><span>N°</span><span>Wilaya</span><span style="text-align:right">Domicile</span><span style="text-align:right">Bureau</span></div>';
+  $('#rt').innerHTML='<div>'+hd+UD.W.slice(0,29).map(row).join('')+'</div><div>'+hd+UD.W.slice(29).map((n,i)=>row(n,i+29)).join('')+'</div>';
+  $('#rt').oninput=e=>{const i=e.target.closest('input[data-k]');if(!i)return;const w=+i.closest('.rr').dataset.w,r=DR[w]||(DR[w]={dom:null,bur:null});r[i.dataset.k]=i.value===''?null:Math.max(0,+i.value);i.closest('.rr').classList.toggle('miss',r.dom==null&&r.bur==null);mark();rcount()};
+  rcount();
+}
+function rcount(){const n=UD.W.filter((_,i)=>{const r=DR[i+1];return r&&(r.dom!=null||r.bur!=null)}).length;$('#rc').textContent=`${n}/58 wilayas renseignées.${n<58?' Les autres utilisent les tarifs de secours de config.js.':''}`}
+async function saveRates(){
+  const b=$('#rsave');b.disabled=true;b.textContent='Enregistrement…';
+  try{await api.saveRates({rates:UD.W.map((_,i)=>({w:i+1,dom:DR[i+1]?.dom??null,bur:DR[i+1]?.bur??null})),updated:new Date().toISOString()});DRdirty=false;$('#rdirty').innerHTML='';toast('Tarifs enregistrés — la boutique les affiche maintenant')}
+  catch(e){toast('Erreur : '+e.message)}b.disabled=false;b.textContent='Enregistrer';
+}
+// Reads a table copied from the E-COM account (or Excel): one wilaya per line, then the prices.
+function parseRates(txt,burFirst){
+  const WN=UD.W.map(nrm),out={};
+  for(const line of txt.split(/\r?\n/)){
+    const ln=nrm(line);if(!ln)continue;let w=0,rest=line;
+    const m=line.match(/^\s*(\d{1,2})(?!\d)/);if(m&&+m[1]>=1&&+m[1]<=58){w=+m[1];rest=line.slice(m[0].length)}
+    if(!w){let best=0;WN.forEach((n,i)=>{if((' '+ln+' ').includes(' '+n+' ')&&n.length>best){best=n.length;w=i+1}})}
+    if(!w)continue;
+    WN.forEach(n=>{rest=nrm(rest).replace(n,' ')});
+    const nums=(rest.replace(/\b(\d{1,2})[ .,](\d{3})\b/g,'$1$2').match(/\d+/g)||[]).map(Number).filter(n=>n>=100&&n<=10000);
+    if(!nums.length)continue;const [a,b]=nums;out[w]=burFirst?{dom:b??null,bur:a}:{dom:a,bur:b??null};
+  }
+  return out;
+}
+function pasteDlg(){
+  $('#dlgIn').innerHTML=`<h4>Coller les tarifs E-COM</h4><p>Dans votre compte E-COM Delivery, ouvrez la page des tarifs, sélectionnez tout le tableau, copiez (Ctrl+C) et collez ici (Ctrl+V). Un tableau Excel fonctionne aussi : une wilaya par ligne, puis les prix.</p>
+  <textarea id="pt" placeholder="16  Alger  500  350&#10;42  Tipaza  600  400&#10;…" aria-label="Tarifs à coller"></textarea>
+  <label style="display:grid;gap:4px;font-size:13px">Ordre des colonnes de prix<select id="po"><option value="0">Domicile, puis Bureau</option><option value="1">Bureau (stop desk), puis Domicile</option></select></label>
+  <p id="pr" class="hint" style="min-height:1.2em"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" data-n>Annuler</button><button class="btn" id="pgo" disabled>Remplir le tableau</button></div>`;
+  $('#dlg').classList.add('on');$('#pt').focus();
+  let res={};const upd=()=>{res=parseRates($('#pt').value,$('#po').value==='1');const n=Object.keys(res).length;$('#pr').textContent=$('#pt').value.trim()?(n?`${n} wilaya${n>1?'s':''} reconnue${n>1?'s':''}. Ex. ${UD.W[Object.keys(res)[0]-1]} : domicile ${res[Object.keys(res)[0]].dom??'—'} DA, bureau ${res[Object.keys(res)[0]].bur??'—'} DA.`:'Aucune wilaya reconnue. Vérifiez le texte collé.'):'';$('#pgo').disabled=!n};
+  $('#pt').oninput=upd;$('#po').onchange=upd;
+  $('#dlg').onclick=e=>{if(e.target.id==='pgo'){Object.entries(res).forEach(([w,r])=>DR[w]=r);$('#dlg').classList.remove('on');mark();rtable();toast(Object.keys(res).length+' wilayas remplies — vérifiez puis enregistrez')}else if(e.target.closest('[data-n]')||e.target.id==='dlg')$('#dlg').classList.remove('on')};
 }
 
 S?app():login();

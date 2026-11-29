@@ -55,11 +55,12 @@ window.UD = (() => {
     const j = await r.json(); if (!r.ok) throw new Error('SESSION_EXPIRED');
     return {...s, token:j.id_token, refresh:j.refresh_token, exp:Date.now()+(+j.expires_in-60)*1000};
   }
+  const W = ['Adrar','Chlef','Laghouat','Oum El Bouaghi','Batna','Béjaïa','Biskra','Béchar','Blida','Bouira','Tamanrasset','Tébessa','Tlemcen','Tiaret','Tizi Ouzou','Alger','Djelfa','Jijel','Sétif','Saïda','Skikda','Sidi Bel Abbès','Annaba','Guelma','Constantine','Médéa','Mostaganem',"M'Sila",'Mascara','Ouargla','Oran','El Bayadh','Illizi','Bordj Bou Arréridj','Boumerdès','El Tarf','Tindouf','Tissemsilt','El Oued','Khenchela','Souk Ahras','Tipaza','Mila','Aïn Defla','Naâma','Aïn Témouchent','Ghardaïa','Relizane','Timimoun','Bordj Badji Mokhtar','Ouled Djellal','Béni Abbès','In Salah','In Guezzam','Touggourt','Djanet',"El M'Ghair",'El Meniaa'];
   /* ---- Brands ---- {id,name,img,color,order} */
   const PALETTE = ['#eef2dc','#e30613','#1c1c1c','#f6d9de','#2e2e2e','#dfe8f2'];
   const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const ink = hex => { const n=parseInt(String(hex||'#fff').slice(1),16), r=n>>16&255, g=n>>8&255, b=n&255; return (r*299+g*587+b*114)/1000 > 150 ? '#111111' : '#ffffff'; };
   // Brands built from the products, for when none were added in the admin yet.
   const brandsFrom = P => [...new Set(P.map(p=>p.b))].map((name,i)=>({id:'b-'+slug(name),name,img:(P.find(p=>p.b===name)||{}).th||'',color:PALETTE[i%PALETTE.length],order:i+1}));
-  return {C, SEED, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
+  return {C, W, SEED, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
 })();

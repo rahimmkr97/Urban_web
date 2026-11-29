@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Urban Drip">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet luxury streetwear, the way Zara and Peak present product: few words, big pictures, air.
    IDEA: a shop window: white walls, one giant wordmark, the shoes do the talking.
@@ -37,7 +37,19 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 #q{border:0;border-bottom:1px solid var(--ink);background:none;width:130px;padding:6px 0;font-size:16px;outline:none}
 .hero{position:relative;height:min(88vh,860px);min-height:460px;background:#151515;overflow:hidden;color:#fff}
 .hero>img,.hero>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55))}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;overflow:hidden}.hs.on{opacity:1;z-index:1}
+.hs picture img,.hs .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s linear}.hs.on picture img{transform:none}
+.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55));pointer-events:none}.hs.bare::after{display:none}
+.hs .hlink{position:absolute;inset:0;z-index:1}
+.ht{margin:0;font-size:clamp(34px,5.4vw,78px);text-wrap:balance;max-width:16ch;line-height:.95}
+.hc{position:absolute;z-index:3;right:max(4vw,16px);bottom:clamp(20px,5vw,56px);display:flex;align-items:center;gap:10px}
+.ha{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.18);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}.ha svg{width:16px;height:16px}
+.hbs{display:flex;gap:6px}.hb{width:34px;height:3px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
+.hb::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}.hb.done::before{transform:none}
+.hb.on::before{animation:hbar 6s linear forwards}.hero.paused .hb.on::before{animation-play-state:paused}
+@keyframes hbar{to{transform:none}}
+@media(max-width:700px){.hc{left:16px;right:16px;bottom:14px;justify-content:center}.ha{display:none}.hero .t{bottom:44px}}
+@media(prefers-reduced-motion:reduce){.hs picture img{transform:none!important}}
 .hero .t{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(20px,5vw,56px)}
 .hero h1{margin:0;font-size:clamp(56px,15vw,220px)}
 .hero p{margin:14px 0 18px;font-size:17px;max-width:40ch}
@@ -55,13 +67,15 @@ select.sort{border:1px solid var(--line);background:var(--bg);min-height:38px;pa
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 14px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 8px}}
-.card{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.card{cursor:pointer;background:none;border:0;padding:0;text-align:left;display:block;align-self:start;width:100%}
 .img{position:relative;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
 .img img,.img .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s}
 .img img.b{opacity:0}.card:hover .img img.b{opacity:1}.card:hover .img img{transform:scale(1.02)}
 .tag{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--ink);font-size:11px;padding:3px 8px;z-index:2}
-.card .n{margin:10px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-.card .p{font-size:13px;white-space:nowrap}.card .s{font-size:12px;color:var(--mute)}
+/* product text: thin small capitals, Zara style */
+.card .n,.tn,.info h3,.ci p:first-child{font-weight:300;text-transform:uppercase;letter-spacing:.02em}
+.card .n{margin:12px 0 3px;font-size:12px;line-height:1.35}
+.card .p{font-size:12px;font-weight:300;white-space:nowrap}.card .s{font-size:11px;font-weight:300;color:var(--mute);margin-top:2px}
 .ph{display:grid;place-items:center;background:var(--soft)}.ph svg{width:78%;height:auto}
 .empty{padding:40px 0;color:var(--mute)}
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -86,8 +100,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .gal>div{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:4/5;max-height:calc(100vh - 61px)}
 .gal img,.gal .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .info{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:18px}
-.info h3{margin:0;font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;line-height:1.1;font-weight:600;letter-spacing:.01em}
-.price{font-size:18px}.desc{color:var(--mute);margin:0}
+.info h3{margin:0;font-size:clamp(17px,1.8vw,21px);line-height:1.3}
+.price{font-size:15px;font-weight:300}.desc{color:var(--mute);margin:0}
 .sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .sz{border:1px solid var(--line);background:none;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
 .sz small{font-size:11px;color:var(--mute)}
@@ -146,9 +160,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .ti img,.ti .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tc:hover .ti img{transform:scale(1.04)}
 .ti .pc{position:absolute;left:12px;top:12px;z-index:2;background:#111;color:#fff;border-radius:20px;font-size:12px;font-weight:700;padding:4px 10px}
 .ti .pc.lt{background:var(--bg);color:var(--ink)}
-.gl{margin:14px 0 2px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.tn{font-weight:700;font-size:15px;line-height:1.3}
-.tr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}.tr .pz{font-weight:800;font-size:16px;white-space:nowrap}.tr .pz s{font-weight:500;font-size:13px;color:var(--mute);margin-left:6px}.tr .pz.sale{color:var(--red)}.tr small{color:var(--mute);font-size:12px;white-space:nowrap}
+.gl{margin:12px 0 3px;font-size:11px;font-weight:300;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.tn{font-size:12px;line-height:1.35}
+.tr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}.tr .pz{font-weight:300;font-size:12px;white-space:nowrap}.tr .pz s{font-weight:300;font-size:11px;color:var(--mute);margin-left:6px}.tr .pz.sale{color:var(--red)}.tr small{color:var(--mute);font-weight:300;font-size:11px;white-space:nowrap}
 .tc.end{position:relative;border-radius:16px;background:var(--soft);aspect-ratio:auto;min-height:100%;place-content:center;justify-items:center;text-align:center;gap:6px;overflow:hidden;padding:30px 16px}
 .tc.end b{font:800 clamp(56px,6vw,84px)/1 Inter,sans-serif}.tc.end span{color:var(--mute);font-size:14px}
 .tc.end .go{margin-top:18px;background:var(--ink);color:var(--bg);border-radius:30px;padding:14px 26px;font-weight:700;font-size:14px;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center}
@@ -200,13 +214,13 @@ if(seen){s.remove()}else{
   <div class="mnav" id="mnav"><a href="#homme">Homme</a><a href="#femme">Femme</a><a href="#tous">Nouveautés</a><a href="#magasin">Magasin</a></div>
 </header>
 
-<section class="hero">
-  <img src="https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg" alt="Collection sneakers Urban Drip" data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)">
+<section class="hero" id="hero" aria-roledescription="carrousel" aria-label="À la une" tabindex="-1">
+  <div class="hs on"><img src="https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg" alt="Collection sneakers Urban Drip" data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)">
   <div class="t">
     <h1 style="margin:0"><img class="hl" src="logo-white.png" alt="Urban Drip"></h1>
     <p>Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.</p>
     <a class="btn" href="#tous">Voir la collection</a>
-  </div>
+  </div></div>
 </section>
 
 <section class="band" id="marques" hidden>
@@ -264,7 +278,8 @@ if(seen){s.remove()}else{
 {
 const CONFIG=window.UD_CONFIG;
 let P=UD.SEED.map(UD.fromSeed);
-const W=['Adrar','Chlef','Laghouat','Oum El Bouaghi','Batna','Béjaïa','Biskra','Béchar','Blida','Bouira','Tamanrasset','Tébessa','Tlemcen','Tiaret','Tizi Ouzou','Alger','Djelfa','Jijel','Sétif','Saïda','Skikda','Sidi Bel Abbès','Annaba','Guelma','Constantine','Médéa','Mostaganem',"M'Sila",'Mascara','Ouargla','Oran','El Bayadh','Illizi','Bordj Bou Arréridj','Boumerdès','El Tarf','Tindouf','Tissemsilt','El Oued','Khenchela','Souk Ahras','Tipaza','Mila','Aïn Defla','Naâma','Aïn Témouchent','Ghardaïa','Relizane','Timimoun','Bordj Badji Mokhtar','Ouled Djellal','Béni Abbès','In Salah','In Guezzam','Touggourt','Djanet',"El M'Ghair",'El Meniaa'];
+const W=UD.W;
+let RATES={};Object.entries(CONFIG.rates||{}).forEach(([w,[d,b]])=>RATES[w]={dom:d,bur:b});
 const zoneOf=n=>[9,16,35,42].includes(n)?'A':[1,8,11,30,33,37,39,47,49,50,51,52,53,54,55,56,57,58].includes(n)?'D':[3,5,7,12,14,17,20,28,32,40,45].includes(n)?'C':'B';
 /* ===================================== */
 
@@ -277,6 +292,34 @@ const save=()=>{try{localStorage.setItem('ud-cart',JSON.stringify(cart))}catch(e
 let filt='Tous',sort='new',q='',gen='tous';
 const inGen=p=>gen==='tous'||(p.g||'mixte')==='mixte'||p.g===gen;
 const GT={tous:'Derniers drops',homme:'Homme',femme:'Femme'};
+/* ---- hero slider ---- */
+let HS=[],hi=0,ht=null,hpause=false;
+const HDEF=[{d:'https://www.urbandripdz.com/images/home%20page%20hero%20banner.jpg',m:'',title:'',text:"Sneaker & streetwear culture. Nouveaux drops chaque semaine, livrés dans toute l'Algérie.",btn:'Voir la collection',link:'#tous'}];
+const safeLink=l=>/^#[a-z0-9-]+$/i.test(l||'')?l:'';
+function hero(){
+  const l=HS.length?HS:HDEF,h=$('#hero');
+  h.innerHTML=l.map((s,i)=>{const lk=safeLink(s.link),bare=!s.title&&!s.text&&!s.btn&&HS.length,tg=i?'h2':'h1';
+    return `<div class="hs ${bare?'bare':''}" aria-roledescription="diapositive" aria-label="${i+1} sur ${l.length}"><picture>${s.m?`<source media="(max-width:700px)" srcset="${esc(s.m)}">`:''}<img src="${esc(s.d)}" alt="${esc(s.title||'Urban Drip')}" ${i?'loading="lazy"':''} data-c1="#3a3a3a" data-c2="#c8102e" onerror="fb(this)"></picture>
+    ${lk?`<a class="hlink" href="${lk}" tabindex="-1" aria-hidden="true"></a>`:''}
+    ${bare?'':`<div class="t">${s.title?`<${tg} class="ht wm">${esc(s.title)}</${tg}>`:`<${tg} style="margin:0"><img class="hl" src="logo-white.png" alt="Urban Drip"></${tg}>`}${s.text?`<p>${esc(s.text)}</p>`:''}${s.btn&&lk?`<a class="btn" href="${lk}">${esc(s.btn)}</a>`:''}</div>`}</div>`}).join('')
+    +(l.length>1?`<div class="hc"><button class="ha" data-h="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hbs">${l.map((_,i)=>`<button class="hb" data-i="${i}" aria-label="Image ${i+1}"></button>`).join('')}</div><button class="ha" data-h="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>`:'');
+  hgo(0);
+}
+function hgo(i){
+  const l=document.querySelectorAll('.hs');if(!l.length)return;hi=(i+l.length)%l.length;
+  l.forEach((s,k)=>{s.classList.toggle('on',k===hi);s.inert=k!==hi});
+  document.querySelectorAll('.hb').forEach((b,k)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',k===hi);b.classList.toggle('done',k<hi);b.setAttribute('aria-current',k===hi)});
+  clearTimeout(ht);if(l.length>1&&!hpause)ht=setTimeout(()=>hgo(hi+1),6000);
+}
+{const h=$('#hero');let x0=null;
+  h.onclick=e=>{const a=e.target.closest('[data-h]'),b=e.target.closest('[data-i]');if(a)hgo(hi+ +a.dataset.h);if(b)hgo(+b.dataset.i)};
+  const pause=p=>{hpause=p;h.classList.toggle('paused',p);if(p)clearTimeout(ht);else hgo(hi)};
+  h.onmouseenter=()=>pause(true);h.onmouseleave=()=>pause(false);
+  document.addEventListener('visibilitychange',()=>pause(document.hidden));
+  h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)hgo(hi+(dx<0?1:-1));x0=null});
+  h.onkeydown=e=>{if(e.key==='ArrowRight')hgo(hi+1);if(e.key==='ArrowLeft')hgo(hi-1)};
+}
 let B=[];
 const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const GL={homme:'Homme',femme:'Femme',mixte:'Homme · Femme'};
@@ -371,8 +414,14 @@ $('#cartBtn').onclick=()=>location.hash='panier';
 
 /* checkout */
 let draft={};try{draft=JSON.parse(localStorage.getItem('ud-client'))||{}}catch(e){}
-function fee(){const w=+$('#w').value;if(!w)return null;const z=CONFIG.zones[zoneOf(w)];return $('[name=t]:checked').value==='dom'?z.dom:z.bur}
-function summary(){const f=fee(),L=lines();$('#sum').innerHTML=L.map(i=>`<div class="it"><span>${i.q} × ${esc(i.p.n)} — ${i.s}</span><span style="white-space:nowrap">${da(i.p.p*i.q)}</span></div>`).join('')+`<div class="tl" style="border-top:1px solid var(--line);padding-top:10px"><span>Sous-total</span><span>${da(sub())}</span></div><div class="tl"><span>Livraison</span><span>${f==null?'Choisir la wilaya':da(f)}</span></div><div class="tl big"><span>Total à payer</span><span>${da(sub()+(f||0))}</span></div><p style="margin:0;font-size:12px;color:var(--mute)">Paiement en cash à la livraison, après essai.</p>`;
+// Exact E-COM price per wilaya (admin → Livraison); falls back to the zones in config.js.
+const rate=w=>{const r=RATES[w];if(r)return r;const z=CONFIG.zones[zoneOf(w)];return {dom:z.dom,bur:z.bur}};
+function fee(){const w=+$('#w').value;if(!w)return null;const r=rate(w);return $('[name=t]:checked').value==='dom'?r.dom:r.bur}
+function summary(){
+  const w=+$('#w').value,r=w?rate(w):null;
+  [['dom','Livré à votre adresse'],['bur','Stop desk, moins cher']].forEach(([k,t])=>{const i=$(`[name=t][value=${k}]`),ok=!r||r[k]!=null,lb=i.closest('label');i.disabled=!ok;lb.style.opacity=ok?'':'.45';lb.querySelector('small').textContent=!r?t:ok?da(r[k]):'Non disponible'});
+  if(r&&$('[name=t]:checked').disabled){const o=$('[name=t]:not(:disabled)');if(o)o.checked=true}
+  const f=fee(),L=lines();$('#sum').innerHTML=L.map(i=>`<div class="it"><span>${i.q} × ${esc(i.p.n)} — ${i.s}</span><span style="white-space:nowrap">${da(i.p.p*i.q)}</span></div>`).join('')+`<div class="tl" style="border-top:1px solid var(--line);padding-top:10px"><span>Sous-total</span><span>${da(sub())}</span></div><div class="tl"><span>Livraison</span><span>${f!=null?da(f):w?'Non disponible':'Choisir la wilaya'}</span></div><div class="tl big"><span>Total à payer</span><span>${da(sub()+(f||0))}</span></div><p style="margin:0;font-size:12px;color:var(--mute)">Paiement en cash à la livraison, après essai.</p>`;
   $('#adr').style.display=$('[name=t]:checked').value==='dom'?'':'none'}
 function checkout(){
   if(!lines().length){location.hash='panier';return}
@@ -391,6 +440,7 @@ function checkout(){
     const bad=[];if(d.name.trim().length<3)bad.push('name');if(!/^0[567]\d{8}$/.test(d.phone))bad.push('phone');if(!d.w)bad.push('w');if(!d.commune.trim())bad.push('commune');if(d.t==='dom'&&!d.address.trim())bad.push('address');
     fo.querySelectorAll('input,select').forEach(i=>i.classList.toggle('bad',bad.includes(i.name)));
     if(bad.length){$('#fm').textContent=bad.includes('phone')?'Numéro invalide : 10 chiffres commençant par 05, 06 ou 07.':'Merci de remplir les champs obligatoires.';return}
+    if(fee()==null){$('#fm').textContent='Livraison non disponible pour cette wilaya. Écrivez-nous sur WhatsApp.';return}
     draft={name:d.name,phone:d.phone,w:d.w,commune:d.commune,address:d.address};try{localStorage.setItem('ud-client',JSON.stringify(draft))}catch(e){}
     const o={ref:'UD'+Date.now().toString(36).toUpperCase().slice(-6),...d,wilaya:W[d.w-1],delivery:d.t==='dom'?'Domicile':'Bureau',items:lines().map(i=>({id:i.id,name:i.p.n,size:i.s,qty:i.q,price:i.p.p})),subtotal:sub(),fee:fee(),total:sub()+fee()};
     $('#send').disabled=true;$('#send').textContent='Envoi…';
@@ -406,7 +456,12 @@ function done(o,saved){
 }
 
 /* delivery info */
-$('#delivLink').onclick=e=>{e.preventDefault();$('#pCart').innerHTML=top('Livraison')+`<div class="tot"><p>Nous livrons dans les 58 wilayas avec E-com Delivery, en 24 à 72 h selon la wilaya.</p><div class="tl"><span>Tipaza, Alger, Blida, Boumerdès</span><span>dès ${da(CONFIG.zones.A.bur)}</span></div><div class="tl"><span>Nord</span><span>dès ${da(CONFIG.zones.B.bur)}</span></div><div class="tl"><span>Hauts plateaux</span><span>dès ${da(CONFIG.zones.C.bur)}</span></div><div class="tl"><span>Sud</span><span>dès ${da(CONFIG.zones.D.bur)}</span></div><p style="color:var(--mute);font-size:13px">Paiement à la livraison. Vous pouvez ouvrir le colis et essayer avant de payer.</p></div>`;open('#pCart')};
+$('#delivLink').onclick=e=>{e.preventDefault();const v=k=>W.map((_,i)=>rate(i+1)[k]).filter(x=>x!=null);
+  $('#pCart').innerHTML=top('Tarifs de livraison')+`<div class="tot"><p style="margin:0">Livraison avec E-COM Delivery, en 24 à 72 h selon la wilaya. Paiement à la livraison : vous pouvez ouvrir le colis et essayer avant de payer.</p>
+  <input type="search" id="wq" placeholder="Chercher votre wilaya" aria-label="Chercher votre wilaya" style="border:1px solid var(--line);min-height:44px;padding:8px 12px;font-size:16px;background:var(--bg)">
+  <div class="tl" style="font-size:12px;color:var(--mute)"><span>Wilaya</span><span>Domicile · Bureau</span></div><div id="wl"></div></div>`;
+  const draw=q=>{$('#wl').innerHTML=W.map((n,i)=>{const r=rate(i+1);return(String(i+1).padStart(2,'0')+' '+n).toLowerCase().includes(q)?`<div class="tl" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${String(i+1).padStart(2,'0')} — ${esc(n)}</span><span>${r.dom!=null?da(r.dom):'—'} · ${r.bur!=null?da(r.bur):'—'}</span></div>`:''}).join('')};
+  draw('');$('#wq').oninput=e=>draw(e.target.value.trim().toLowerCase());open('#pCart')};
 
 /* routing on #hash */
 function route(){const h=location.hash.slice(1);
@@ -416,6 +471,8 @@ function route(){const h=location.hash.slice(1);
   if(GT[h]){filt='Tous';setGen(h);open(null);$('#nouveautes').scrollIntoView({behavior:'smooth'});return}open(null)}
 window.addEventListener('hashchange',route);
 async function init(){
+  if(UD.on())UD.get('settings','delivery').then(d=>{(d.rates||[]).forEach(r=>{if(r&&r.w)RATES[r.w]={dom:r.dom??null,bur:r.bur??null}})}).catch(()=>{});
+  if(UD.on())UD.list('slides').then(l=>{HS=l.filter(s=>s.active!==false&&s.d).sort((a,b)=>(a.order||99)-(b.order||99));if(HS.length)hero()}).catch(()=>{});
   if(UD.on()){$('#grid').innerHTML='<p class="empty">Chargement des modèles…</p>';
     try{const l=(await UD.list('products')).filter(p=>p.active!==false&&p.sz&&p.sz.length);
       if(l.length)P=l.map(p=>({op:0,tag:'',d:'',c:['#cfcfcf','#222'],...p})).sort((a,b)=>String(b.created).localeCompare(String(a.created)))}catch(e){}}
