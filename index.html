@@ -35,7 +35,9 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .ib{background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .ib svg{width:20px;height:20px}
 #q{border:0;border-bottom:1px solid var(--ink);background:none;width:130px;padding:6px 0;font-size:16px;outline:none}
-.hero{position:relative;height:min(88vh,860px);min-height:460px;background:#151515;overflow:hidden;color:#fff}
+/* the banner takes the shape of its photo, so the whole picture shows */
+.hero{position:relative;aspect-ratio:var(--ar,2/1);min-height:340px;width:100%;background:#151515;overflow:hidden;color:#fff}
+@media(max-width:700px){.hero{aspect-ratio:var(--ar,4/5);max-height:none;min-height:0}}
 .hero>img,.hero>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;overflow:hidden}.hs.on{opacity:1;z-index:1}
 .hs picture img,.hs .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s linear}.hs.on picture img{transform:none}
@@ -64,7 +66,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .spot.l b{transform:rotate(145deg)}.spot.l span{right:31px;top:21px;transform:translateY(-100%);min-width:130px;text-align:left}
 a.spot:hover span{border-color:#fff}a.spot:hover i{background:#fff}
 @media(max-width:700px){.hc{left:16px;right:16px;bottom:14px;justify-content:center}.ha{display:none}.hero .t{bottom:44px}
-  .hs.left::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62))}.hs.left .t{top:auto;bottom:44px;width:auto;right:16px;padding:0}.hbrand{margin-bottom:16px;font-size:14px}.spot{display:none}}
+  .hs.left::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62))}.hs.left .t{top:auto;bottom:44px;width:auto;right:16px;padding:0}.hbrand{display:none}.heb{margin-bottom:12px}.hs.left p{margin:10px 0 18px}.hs.left .btn{min-height:46px}}
+@media(max-width:960px){.spot{display:none}}
 /* WhatsApp button */
 .wa{position:fixed;right:20px;bottom:20px;z-index:35;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;background:#128C4A;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}
 .wa:hover{transform:translateY(-2px)}.wa svg{width:22px;height:22px;flex:none}
@@ -329,6 +332,9 @@ function hero(){
     ${bare?'':`<div class="t">${s.brand?'<p class="hbrand">URBAN DRIP</p>':''}${s.eyebrow?`<p class="heb">${esc(s.eyebrow)}</p>`:''}${title}${s.text?`<p>${esc(s.text)}</p>`:''}${s.btn&&lk?`<a class="btn" href="${lk}">${esc(s.btn)}${left?ARR:''}</a>`:''}</div>`}</div>`}).join('')
     +(l.length>1?`<div class="hc"><button class="ha" data-h="-1" aria-label="Image précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><div class="hbs">${l.map((_,i)=>`<button class="hb" data-i="${i}" aria-label="Image ${i+1}"></button>`).join('')}</div><button class="ha" data-h="1" aria-label="Image suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>`:'');
   h.querySelectorAll('.hs').forEach(sl=>{const im=sl.querySelector('picture img');if(im&&!im.complete)im.addEventListener('load',spots)});
+  const first=h.querySelector('.hs picture img'),fit=()=>{if(first&&first.naturalWidth)h.style.setProperty('--ar',first.naturalWidth+'/'+first.naturalHeight);spots()};
+  if(first){first.complete?fit():first.addEventListener('load',fit)}
+  matchMedia('(max-width:700px)').onchange=()=>first&&first.addEventListener('load',fit,{once:true});
   spots();hgo(0);
 }
 // Keep the product tags on the shoes whatever the screen size (the photo is cropped to fill the banner).
@@ -552,6 +558,8 @@ function route(){const h=location.hash.slice(1);
   if(h.startsWith('marque-')){const b=B.find(b=>UD.slug(b.name)===h.slice(7))||{name:[...new Set(P.map(p=>p.b))].find(n=>UD.slug(n)===h.slice(7))};if(b.name){filt=b.name;setGen('tous');$('#gtitle').textContent=b.name;open(null);$('#nouveautes').scrollIntoView({behavior:'smooth'});return}}
   if(GT[h]){filt='Tous';setGen(h);open(null);$('#nouveautes').scrollIntoView({behavior:'smooth'});return}open(null)}
 window.addEventListener('hashchange',route);
+// A link to the section you are already on (e.g. "Shop Now" clicked twice) does not change the address, so run it anyway.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash&&a.getAttribute('href').length>1){e.preventDefault();route()}});
 async function init(){
   hero();
   if(UD.on())UD.get('settings','delivery').then(d=>{(d.rates||[]).forEach(r=>{if(r&&r.w)RATES[r.w]={dom:r.dom??null,bur:r.bur??null}})}).catch(()=>{});
