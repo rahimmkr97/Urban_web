@@ -112,6 +112,10 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 .dots{display:flex;gap:6px;justify-content:center;padding:10px}.dots button{width:30px;height:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--ink)}
 @media(max-width:800px){.pd{grid-template-columns:1fr}.gal>div{max-height:none}}
 .msg{color:var(--red);font-size:13px;min-height:1em}
+#pm:not(:empty){font-size:15px;font-weight:600;background:color-mix(in srgb,var(--red) 10%,transparent);padding:10px 12px}
+.sizes.need .sz:not(:disabled){border-color:var(--red);animation:need .45s 2}
+@keyframes need{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.sizes.need .sz{animation:none}}
 .ci{display:grid;grid-template-columns:80px 1fr auto;gap:14px;padding:16px max(3vw,16px);border-bottom:1px solid var(--line)}
 .ci .img{aspect-ratio:3/4}.ci p{margin:0;font-size:13px}.ci .rm{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;min-height:32px}
 .tot{padding:18px max(3vw,16px);display:grid;gap:8px}
@@ -268,8 +272,8 @@ if(seen){s.remove()}else{
 </footer>
 
 <div class="ov" id="ov"></div>
-<script src="config.js"></script>
-<script src="shop-data.js"></script>
+<script src="config.js?v=20261129b"></script>
+<script src="shop-data.js?v=20261129b"></script>
 <div class="pn full" id="pProd" role="dialog" aria-modal="true" aria-label="Produit"></div>
 <div class="pn side" id="pCart" role="dialog" aria-modal="true" aria-label="Panier"></div>
 <div class="pn full" id="pCo" role="dialog" aria-modal="true" aria-label="Commande"></div>
@@ -385,11 +389,11 @@ async function product(p){
   <ul class="perks"><li>Livraison dans les 58 wilayas — à domicile ou au bureau</li><li>Ouvrez le colis et essayez avant de payer</li><li>Échange de pointure possible</li></ul></div></div>`;
   const g=$('#gal');
   $('#pProd').onclick=e=>{
-    const s=e.target.closest('.sz');if(s&&!s.disabled){sel=s.dataset.s;document.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b===s));$('#pm').textContent=''}
+    const s=e.target.closest('.sz');if(s&&!s.disabled){sel=s.dataset.s;$('#pProd .sizes').classList.remove('need');document.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b===s));$('#pm').textContent=''}
     const d=e.target.closest('.dots button');if(d)g.scrollTo({left:g.clientWidth*d.dataset.i,behavior:'smooth'});
     const qb=e.target.closest('[data-q]');if(qb){qty=Math.max(1,Math.min(5,qty+ +qb.dataset.q));$('#qv').textContent=qty}
     if(e.target.id==='add'||e.target.id==='buy'){
-      if(!sel){$('#pm').textContent='Choisissez votre pointure.';return}
+      if(!sel){$('#pm').textContent='Choisissez d\'abord votre pointure ci-dessus.';const z=$('#pProd .sizes');z.classList.remove('need');void z.offsetWidth;z.classList.add('need');z.scrollIntoView({behavior:'smooth',block:'center'});return}
       const f=cart.find(i=>i.id===p.id&&i.s==sel);f?f.q+=qty:cart.push({id:p.id,s:sel,q:qty});save();
       location.hash=e.target.id==='buy'?'commande':'panier';
     }
