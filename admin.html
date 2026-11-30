@@ -264,9 +264,10 @@ async function setStatus(o,st){
 }
 
 /* ---------- products list ---------- */
+let AS=null; // stock published by the Urban Drip app (public/stock)
 async function reload(){
   if(tab!=='products')return;
-  try{L=(await api.list()).sort((a,b)=>String(b.created).localeCompare(String(a.created)));rows()}
+  try{const [l,st]=await Promise.all([api.list(),UD.appStock().catch(()=>null)]);AS=st;L=l.sort((a,b)=>String(b.created).localeCompare(String(a.created)));UD.applyAppStock(L,AS);rows()}
   catch(e){if(/SESSION|UNAUTH|401|403/.test(e.message)){S=null;keep();return login()}$('#list').innerHTML=`<p class="msg" style="padding:20px 0">Impossible de charger les modèles : ${esc(e.message)}</p>`}
 }
 function rows(){
@@ -275,7 +276,7 @@ function rows(){
   if(!L.length){$('#list').innerHTML=`<div class="empty"><b>Aucun modèle dans la boutique</b><p class="hint">Ajoutez votre première paire, ou importez les 8 modèles de l'ancien site.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" data-a="new">+ Ajouter un modèle</button><button class="btn ghost" data-a="import">Importer les 8 modèles</button></div></div>`;return}
   $('#list').innerHTML=l.length?l.map(p=>`<div class="r" data-id="${esc(p.id)}">
     <img class="th" src="${esc(p.th)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='">
-    <div><b>${esc(p.n)}</b><small>${({homme:'Homme',femme:'Femme'})[p.g]||'Mixte'} · ${esc(p.b)}${p.tag?' · '+esc(p.tag):''}</small></div>
+    <div><b>${esc(p.n)}</b><small>${p.linked?'<span title="Stock lu en direct depuis l\'app Urban Drip">🔗 App · </span>':''}${({homme:'Homme',femme:'Femme'})[p.g]||'Mixte'} · ${esc(p.b)}${p.tag?' · '+esc(p.tag):''}</small></div>
     <div class="money">${p.op>p.p?`<small style="text-decoration:line-through">${da(p.op)}</small><br>`:''}${da(p.p)}</div>
     <div class="szs">${(p.sz||[]).map(z=>`<span class="${z.q===0?'z':''}" title="${z.q<0?'Stock non suivi':'Stock : '+z.q}">${esc(z.s)}${z.q>=0?' · '+z.q:''}</span>`).join('')}</div>
     <span class="pill ${p.active!==false?'on':'off'}">${p.active!==false?'En ligne':'Masqué'}</span>
@@ -307,6 +308,7 @@ const isData=s=>s.startsWith('data:');
 /* ---------- editor ---------- */
 let E=null; // {id,isNew,pics:[src],orig}
 async function edit(p){
+  if(!AS)AS=await UD.appStock().catch(()=>null);
   if(!BR.length)try{BR=await api.brands()}catch(e){}
   E={id:p?p.id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),isNew:!p,pics:[],orig:p,dirty:false};
   const sz=p?p.sz:[];
@@ -323,8 +325,10 @@ async function edit(p){
       <div class="two"><label><span>Prix de vente (DA) <span class="req">*</span></span><input name="p" type="number" inputmode="numeric" min="0" step="100" required value="${p?.p??''}"></label>
       <label>Ancien prix (promo)<input name="op" type="number" inputmode="numeric" min="0" step="100" value="${p?.op||''}" placeholder="Laisser vide si pas de promo"></label></div>
       <label>Description<textarea name="d" rows="3">${esc(p?.d)}</textarea></label>
+      <label><span>Stock depuis l'app Urban Drip</span><select name="appModel" id="apm"><option value="">Non lié : je gère les pointures ici</option>${(AS?.models||[]).slice().sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(m=>`<option value="${esc(m.id)}" ${String(p?.appModel||'')===String(m.id)?'selected':''}>${esc(m.name)}${m.brand?' — '+esc(m.brand):''}</option>`).join('')}</select></label>
+      <p class="hint" id="aph" style="margin-top:-8px">${AS?'Choisissez le modèle de votre app : les pointures disponibles et épuisées viendront de l\'app, en direct.':'L\'app Urban Drip n\'a pas encore publié son stock. Mettez l\'app à jour (version 21.4) et ouvrez-la une fois, puis revenez ici.'}</p>
       <div><p class="sec">Pointures et stock <span class="req">*</span></p>
-        <div class="gen">De <input id="g1" type="number" value="38" aria-label="Pointure de début"> à <input id="g2" type="number" value="44" aria-label="Pointure de fin"><button type="button" class="btn ghost sm" id="gen">Générer</button><span class="hint">Remplit les pointures et les longueurs habituelles.</span></div>
+        <div class="gen" id="genrow">De <input id="g1" type="number" value="38" aria-label="Pointure de début"> à <input id="g2" type="number" value="44" aria-label="Pointure de fin"><button type="button" class="btn ghost sm" id="gen">Générer</button><span class="hint">Remplit les pointures et les longueurs habituelles.</span></div>
         <div class="szt" style="margin-top:10px"><div class="szr szh"><span>Pointure</span><span>Longueur (cm)</span><span>Stock</span><span></span></div><div id="szl" class="szt"></div>
         <button type="button" class="btn ghost sm" id="addsz" style="justify-self:start">+ Ajouter une pointure</button>
         <p class="hint">Stock vide = non suivi. Stock 0 = pointure affichée « épuisé ».</p></div></div>
@@ -339,6 +343,15 @@ async function edit(p){
   $('#addsz').onclick=()=>{szl.insertAdjacentHTML('beforeend',szRow({s:'',cm:'',q:-1}));szl.lastElementChild.querySelector('input').focus()};
   $('#gen').onclick=()=>{const a=+$('#g1').value,b=+$('#g2').value;if(!a||!b||b<a||b-a>15)return toast('Vérifiez les pointures de début et de fin');szl.innerHTML=Array.from({length:b-a+1},(_,i)=>szRow({s:a+i,cm:CM[a+i]??'',q:-1})).join('')};
   szl.onclick=e=>{if(e.target.closest('[data-rm]')){e.target.closest('.szr').remove();E.dirty=true}};
+  // Linked to an app model: sizes and availability come from the app; only the foot length (cm) is typed here.
+  const linkUI=(fill)=>{const id=$('#apm').value,m=(AS?.models||[]).find(x=>String(x.id)===id);
+    if(m&&fill){const cmOf=new Map([...szl.querySelectorAll('.szr')].map(r=>[UD.ns(r.querySelector('[name=s]').value),r.querySelector('[name=cm]').value]));
+      szl.innerHTML=Object.keys(m.sizes||{}).sort((a,b)=>(parseFloat(a)||0)-(parseFloat(b)||0)).map(k=>szRow({s:k,cm:cmOf.get(UD.ns(k))||CM[parseFloat(k)]||'',q:m.sizes[k]?-1:0})).join('')}
+    szl.querySelectorAll('.szr').forEach(r=>{r.querySelector('[name=s]').readOnly=!!m;const q=r.querySelector('[name=q]');q.disabled=!!m;if(m){q.value='';q.placeholder=(m.sizes[r.querySelector('[name=s]').value]?'dispo':'épuisé')}else q.placeholder='';const x=r.querySelector('[data-rm]');if(x)x.hidden=!!m});
+    $('#genrow').hidden=$('#addsz').hidden=!!m;
+    $('#aph').textContent=m?`Lié à « ${m.name} » : ${Object.values(m.sizes).filter(Boolean).length} pointure(s) disponible(s) dans l'app. Seule la longueur (cm) se règle ici.`:(AS?'Choisissez le modèle de votre app : les pointures disponibles et épuisées viendront de l\'app, en direct.':$('#aph').textContent)};
+  $('#apm').onchange=()=>{E.dirty=true;linkUI(true)};
+  if($('#apm').value)linkUI(!!p);
   // photos
   if(p){E.pics=(await api.photos(p.id)).imgs||[];if(!E.pics.length&&p.th)E.pics=[p.th]}
   pics();
@@ -367,7 +380,7 @@ function closeEd(){
 }
 async function save(e){
   e.preventDefault();const fm=$('#ef'),d=Object.fromEntries(new FormData(fm)),m=$('#em');
-  const sz=[...document.querySelectorAll('#szl .szr')].map(r=>{const v=n=>r.querySelector(`[name=${n}]`).value.trim();return{s:v('s'),cm:v('cm')?+v('cm').replace(',','.'):'',q:v('q')===''?-1:Math.max(0,parseInt(v('q'))||0)}}).filter(z=>z.s);
+  const sz=[...document.querySelectorAll('#szl .szr')].map(r=>{const v=n=>r.querySelector(`[name=${n}]`).value.trim();return{s:v('s'),cm:v('cm')?+v('cm').replace(',','.'):'',q:r.querySelector('[name=q]').disabled?(r.querySelector('[name=q]').placeholder==='épuisé'?0:-1):v('q')===''?-1:Math.max(0,parseInt(v('q'))||0)}}).filter(z=>z.s);
   const bad=[];if(!d.n.trim())bad.push('le nom');if(!d.b.trim())bad.push('la marque');if(!d.g)bad.push('la catégorie');if(!(+d.p>0))bad.push('le prix');if(!sz.length)bad.push('au moins une pointure');if(!E.pics.length)bad.push('au moins une photo');
   if(bad.length){m.textContent='Il manque : '+bad.join(', ')+'.';return}
   if(d.top&&!E.orig?.top&&L.filter(x=>x.top&&x.id!==E.id).length>=10){m.textContent='Déjà 10 modèles dans « Les plus demandés ». Retirez-en un d\'abord.';return}
@@ -381,7 +394,7 @@ async function save(e){
     const hv=second?(isData(second)?draw(await loadImg(second),560,.72):second):'';
     const c=isData(first)?[await tone(first),'#222222']:(E.orig?.c||['#cfcfcf','#222222']);
     const op=+d.op>+d.p?+d.op:0;
-    const prod={g:d.g,n:d.n.trim(),b:d.b.trim(),p:+d.p,op,tag:d.tag.trim(),d:d.d.trim(),c,sz,th,hv,active:!!d.active,top:!!d.top,topAt:d.top?(E.orig?.topAt||new Date().toISOString()):'',created:E.orig?.created||new Date().toISOString()};
+    const prod={appModel:d.appModel||'',g:d.g,n:d.n.trim(),b:d.b.trim(),p:+d.p,op,tag:d.tag.trim(),d:d.d.trim(),c,sz,th,hv,active:!!d.active,top:!!d.top,topAt:d.top?(E.orig?.topAt||new Date().toISOString()):'',created:E.orig?.created||new Date().toISOString()};
     await api.save(E.id,prod,E.pics);
     const wasNew=E.isNew;E.dirty=false;closeEd();toast(wasNew?'Modèle ajouté à la boutique':'Modèle mis à jour');await reload();
   }catch(err){m.textContent='Erreur : '+err.message;sv.disabled=false;sv.textContent='Enregistrer'}

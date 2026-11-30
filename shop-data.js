@@ -69,5 +69,20 @@ window.UD = (() => {
   // Default banner shipped with the site (shown until the admin adds banners).
   const BANNER = {id:'trending',d:'banner-trending.jpg',m:'banner-trending-m.jpg',layout:'gauche',brand:true,eyebrow:'Sneaker shop',title:'Trending Sneakers',text:'Iconic silhouettes. Modern style.',btn:'Shop Now',link:'#tous',
     spots:[{x:.395,y:.80,label:'Nike V2K Runner',link:'#produit-m12',side:'l'},{x:.80,y:.735,label:'New Balance V5 Runner Burgundy',link:'',side:'r'}],order:1,active:true};
-  return {C, W, SEED, toBox, toImg, BANNER, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
+  /* ---- Stock from the Urban Drip app: public/stock in the app's Firebase project ---- */
+  const ns = s => { const n=parseFloat(String(s).replace(',','.')); return isNaN(n)?String(s).trim().toLowerCase():String(n); };
+  async function appStock() {
+    const A=C.stockApp; if(!A||!A.projectId) return null;
+    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${A.projectId}/databases/(default)/documents/public/stock?key=${A.apiKey}`);
+    if(!r.ok) return null; const d=out(await r.json()); return d&&Array.isArray(d.models)?d:null;
+  }
+  // Replace a linked product's sizes with the app's sizes (sold out = q 0), keeping the foot lengths typed in the admin.
+  function applyAppStock(P, st) {
+    if(!st) return; const M=new Map(st.models.map(m=>[String(m.id),m]));
+    P.forEach(p=>{ if(!p.appModel) return; const m=M.get(String(p.appModel)); if(!m) return;
+      const cm=new Map((p.sz||[]).map(z=>[ns(z.s),z.cm]));
+      const keys=Object.keys(m.sizes||{}).sort((a,b)=>(parseFloat(a)||0)-(parseFloat(b)||0)||a.localeCompare(b));
+      p.sz=keys.map(k=>({s:k,cm:cm.get(ns(k))??'',q:m.sizes[k]===true?-1:0})); p.linked=true; });
+  }
+  return {C, W, SEED, appStock, applyAppStock, ns, toBox, toImg, BANNER, fromSeed, PALETTE, slug, ink, brandsFrom, on, list, get, put, del, add, signIn, refresh};
 })();

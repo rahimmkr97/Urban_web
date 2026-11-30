@@ -611,10 +611,12 @@ async function init(){
   hero();
   if(UD.on())UD.get('settings','delivery').then(d=>{(d.rates||[]).forEach(r=>{if(r&&r.w)RATES[r.w]={dom:r.dom??null,bur:r.bur??null}})}).catch(()=>{});
   if(UD.on())UD.list('slides').then(l=>{HS=l.filter(s=>s.active!==false&&s.d).sort((a,b)=>(a.order||99)-(b.order||99));if(HS.length)hero()}).catch(()=>{});
+  const stP=UD.appStock().catch(()=>null);
   if(UD.on()){$('#grid').innerHTML='<p class="empty">Chargement des modèles…</p>';
     try{const l=(await UD.list('products')).filter(p=>p.active!==false&&p.sz&&p.sz.length);
       if(l.length)P=l.map(p=>({op:0,tag:'',d:'',c:['#cfcfcf','#222'],...p})).sort((a,b)=>String(b.created).localeCompare(String(a.created)))}catch(e){}}
   if(UD.on())try{B=(await UD.list('brands')).sort((a,b)=>(a.order||99)-(b.order||99))}catch(e){}
+  UD.applyAppStock(P,await stP);
   if(!B.length)B=UD.brandsFrom(P);
   brands();rail();setGen(gen);save();route();
 }
